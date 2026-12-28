@@ -1,0 +1,7 @@
+# Cloudflare Pages 的缓存时间。封面和字体很少改，存在浏览器里不用每次都问服务器。
+/assets/covers/*
+  Cache-Control: public, max-age=86400
+/assets/logos/*
+  Cache-Control: public, max-age=86400
+/assets/fonts/*
+  Cache-Control: public, max-age=604800
