@@ -79,7 +79,7 @@ function measure(rows) {
     const band = bands.at(-1);
     const items = entries.map(({ song, review }) => {
       ctx.font = songFont(25);
-      const title = wrap(ctx, song.title, TEXT_WIDTH);
+      const title = wrap(ctx, song.name, TEXT_WIDTH);
       ctx.font = bodyFont(20);
       return { song, title, body: wrap(ctx, review, TEXT_WIDTH) };
     });
@@ -175,7 +175,7 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
 export async function drawReviewPage(rows, author) {
   // 换行位置按字宽计算，要等字体下载好才能量。
   const titleText = rows.flatMap(({ group, unit }) => [group.name, unit.name]);
-  const bodyText = rows.flatMap(({ entries }) => entries.flatMap(({ song, review }) => [song.title, review]));
+  const bodyText = rows.flatMap(({ entries }) => entries.flatMap(({ song, review }) => [song.name, review]));
   await loadFonts(`${REVIEW_TITLE}事务所${titleText.join('')}`, `填表人：${author}♫乐${bodyText.join('')}`);
   const { sections, bands, height } = measure(rows);
   const { images, missing } = await loadImages([

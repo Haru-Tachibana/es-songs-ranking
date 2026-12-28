@@ -158,5 +158,12 @@ export default {
       source: '萌娘百科曲目表',
       cover: 'assets/covers/trickstar/s0174.webp',
     },
+    {
+      id: 's0309',
+      title: null,
+      original: 'DIAMOND SUMMER',
+      date: '2017-12-06',
+      cover: 'assets/covers/trickstar/s0309.webp',
+    },
   ],
 };

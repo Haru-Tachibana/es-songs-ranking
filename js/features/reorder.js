@@ -1,5 +1,6 @@
 import { getSong } from '../catalog.js';
 import { openDialog } from '../components/dialog.js';
+import { songName } from '../components/song-name.js';
 import { escapeHtml } from '../dom.js';
 import { getPicks, setPicks } from '../store.js';
 
@@ -8,14 +9,14 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const moveButton = (step, song) => {
   const label = step < 0 ? '上移' : '下移';
   const path = step < 0 ? 'M3 10l5-5 5 5' : 'M3 6l5 5 5-5';
-  return `<button type="button" class="icon-button" data-step="${step}" aria-label="${label}：${escapeHtml(song.title)}" title="${label}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg></button>`;
+  return `<button type="button" class="icon-button" data-step="${step}" aria-label="${label}：${escapeHtml(song.name)}" title="${label}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg></button>`;
 };
 
 const row = song => `
   <li class="reorder-row" data-id="${song.id}">
     <span class="drag-handle"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5h10M3 10.5h10"/></svg></span>
     <img class="cover" src="${escapeHtml(song.cover)}" alt="" width="48" height="48" draggable="false">
-    <span class="song-text"><small></small><strong>${escapeHtml(song.title)}</strong></span>
+    <span class="song-text"><small></small>${songName(song)}</span>
     ${moveButton(-1, song)}${moveButton(1, song)}
   </li>`;
 

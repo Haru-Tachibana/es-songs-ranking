@@ -71,7 +71,7 @@ export default {
     {
       id: 's0103',
       title: '夜空鹊起',
-      original: '夜空、然りとて鵲は夜空',
+      original: '夜空、然りとて鵲は',
       date: '2025-02-03',
       kind: '通常',
       source: '萌娘百科曲目表',
@@ -148,6 +148,27 @@ export default {
       kind: '官方活动',
       source: '国服官方公告/视频',
       cover: 'assets/covers/akatsuki/s0214.webp',
+    },
+    {
+      id: 's0305',
+      title: '花灯恋文',
+      original: '花燈の恋文',
+      date: '2015-11-25',
+      cover: 'assets/covers/akatsuki/s0305.webp',
+    },
+    {
+      id: 's0306',
+      title: null,
+      original: '想ひ出綴り',
+      date: '2016-10-26',
+      cover: 'assets/covers/akatsuki/s0306.webp',
+    },
+    {
+      id: 's0307',
+      title: null,
+      original: '明鏡流水',
+      date: '2025-11-09',
+      cover: 'assets/covers/akatsuki/s0307.webp',
     },
   ],
 };

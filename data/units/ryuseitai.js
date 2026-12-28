@@ -158,5 +158,12 @@ export default {
       source: '26.12首次更新',
       cover: 'assets/covers/ryuseitai/s0280.webp',
     },
+    {
+      id: 's0311',
+      title: null,
+      original: '五色のShooting☆Star!!!!!',
+      date: '2016-11-23',
+      cover: 'assets/covers/ryuseitai/s0311.webp',
+    },
   ],
 };

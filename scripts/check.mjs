@@ -50,11 +50,11 @@ for (const unit of units) {
   if (unit.logo) checkImage(unit.logo, `${unit.name} 的 logo`);
 
   for (const song of unit.songs) {
-    const where = `${unit.name}「${song.title ?? song.id}」`;
+    const where = `${unit.name}「${song.title ?? song.original ?? song.id}」`;
     if (!/^s\d{4,}$/.test(song.id ?? '')) errors.push(`${where}：id 要写成 s 加四位数字`);
     if (songIds.has(song.id)) errors.push(`${where}：id ${song.id} 已经给了${songIds.get(song.id)}`);
     songIds.set(song.id, where);
-    if (!song.title) errors.push(`${where}：没有填 title`);
+    if (!song.title && song.title !== null) errors.push(`${where}：没有填 title，没有中文名就写 null`);
     if (!song.original) errors.push(`${where}：没有填 original`);
     if (typeof song.date !== 'string' || !isDate(song.date)) errors.push(`${where}：date 要写成 2026-01-31；日期不确定可以写 2026-01 或 ''`);
     checkImage(song.cover, where);

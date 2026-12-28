@@ -35,6 +35,8 @@ npm start
 
 `npm run check` 检查歌曲数据有没有写错。提交到 GitHub 后也会自动检查。
 
+`npm run compare` 和 Ensemble Stars Wiki 对比，列出网站还没有的歌。
+
 ## 文件
 
 | 位置 | 内容 |

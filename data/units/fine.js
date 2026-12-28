@@ -158,5 +158,12 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/fine/s0223.webp',
     },
+    {
+      id: 's0310',
+      title: null,
+      original: 'Tryst of Stars',
+      date: '2017-09-06',
+      cover: 'assets/covers/fine/s0310.webp',
+    },
   ],
 };
