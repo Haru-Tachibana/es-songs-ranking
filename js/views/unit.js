@@ -1,46 +1,39 @@
-import { getSongs, getUnit, others, pickLimit, withSubunits } from '../catalog.js';
+import { getSongs, getUnit, pickLimit, withSubunits } from '../catalog.js';
 import { refreshSongRow, songRow } from '../components/song-row.js';
-import { logoMark } from '../components/tile.js';
+import { historicalTag, unitName } from '../components/tile.js';
 import { escapeHtml } from '../dom.js';
 import { getPicks } from '../store.js';
-import { historicalTag } from './agency.js';
 
-const tabText = unit => `${unit.name} · ${getPicks(unit).length}/${pickLimit(unit)}`;
-const pickedText = unit => `已选 ${getPicks(unit).length} / ${pickLimit(unit)}`;
+const pickCount = unit => `${getPicks(unit).length} / ${pickLimit(unit)}`;
 
 function tabs(parent, current) {
   if (!parent.subunits) return '';
   const buttons = withSubunits(parent).map(
     unit =>
-      `<button class="${unit === current ? 'active' : ''}" data-action="tab" data-key="${unit.id}">${escapeHtml(tabText(unit))}</button>`,
+      `<button type="button" aria-pressed="${unit === current}" data-action="tab" data-key="${unit.id}">${escapeHtml(unit.name)}<span class="count"></span></button>`,
   );
-  return `<div class="tabs">${buttons.join('')}</div>`;
+  return `<div class="segments">${buttons.join('')}</div>`;
 }
 
-// parent 是从列表点进来的组合，unit 是当前显示的组合；只有切到小队时两者不同。
-export function unitView(group, parent, unit) {
-  const back = group === others ? '返回首页' : '返回组合选择';
-  return `
-    <div class="hero" style="--tone:${unit.color}">
-      <button class="hero-back" data-action="back" aria-label="${back}" title="${back}">‹</button>
-      ${logoMark(unit.logo, unit.name)}${historicalTag(unit)}
-    </div>
-    ${tabs(parent, unit)}
-    <div class="sectionhead">
-      <div class="section-left">
-        <span class="muted">${unit.songs.length} 首</span>
-        <button class="soft clear-unit-btn" data-action="clear-unit" data-key="${unit.id}">取消已选择歌曲</button>
-      </div>
-      <span class="sub">${pickedText(unit)}</span>
-    </div>
-    <div class="songs">${getSongs(unit).map(songRow).join('')}</div>
-    <p class="statusline">点击歌名选择或取消，取消后名次自动递补。</p>`;
-}
+// parent 是从首页点进来的组合，unit 是当前显示的组合；只有切到小队时两者不同。
+export const unitView = (parent, unit) => `
+  <div class="hero" data-color="${unit.color}">
+    <button type="button" class="icon-button" data-action="back" aria-label="返回首页"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+    <div class="hero-name">${unitName(unit)}${historicalTag(unit)}</div>
+  </div>
+  ${tabs(parent, unit)}
+  <div class="list-header">
+    <span id="pickCount"></span>
+    <span class="muted">共 ${unit.songs.length} 首</span>
+    <button type="button" class="text-button" id="clearUnit" data-action="clear-unit" data-key="${unit.id}">清空本组</button>
+  </div>
+  <div class="songs" data-color="${unit.color}">${getSongs(unit).map(songRow).join('')}</div>`;
 
 export function refreshUnitView(screen, unit) {
   screen.querySelectorAll('.song').forEach(refreshSongRow);
-  screen.querySelector('.sectionhead .sub').textContent = pickedText(unit);
-  screen.querySelectorAll('.tabs button').forEach(button => {
-    button.textContent = tabText(getUnit(button.dataset.key));
+  screen.querySelector('#pickCount').textContent = `已选 ${pickCount(unit)}`;
+  screen.querySelector('#clearUnit').hidden = !getPicks(unit).length;
+  screen.querySelectorAll('.segments button').forEach(button => {
+    button.querySelector('.count').textContent = pickCount(getUnit(button.dataset.key));
   });
 }

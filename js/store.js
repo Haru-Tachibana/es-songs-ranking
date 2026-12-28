@@ -1,4 +1,4 @@
-import { getSong, getSongs, getUnit, pickLimit } from './catalog.js';
+import { allUnits, getSong, getSongs, getUnit, pickLimit } from './catalog.js';
 import { toast } from './components/toast.js';
 import { legacySongs, legacyUnits } from '../data/legacy-ids.js';
 
@@ -18,7 +18,7 @@ function write(key, value) {
   try {
     localStorage.setItem(PREFIX + key, JSON.stringify(value));
   } catch {
-    toast('浏览器存储不可用或已满，本次会话仍可使用');
+    toast('浏览器存不下了，关掉页面后这次的选择会丢失');
   }
 }
 
@@ -74,7 +74,6 @@ export const clampName = name => Array.from(name).slice(0, NAME_LIMIT).join('');
 
 const savedPerson = load('person');
 let person = typeof savedPerson === 'string' ? clampName(savedPerson) : '';
-export const hasSavedPerson = () => readKey(PREFIX + 'person') !== null;
 export const getPerson = () => person;
 export function setPerson(name) {
   person = clampName(name);
@@ -91,18 +90,29 @@ export function getPicks(unit) {
     .slice(0, pickLimit(unit));
 }
 
+export const hasAnyPicks = () => allUnits.some(unit => getPicks(unit).length);
+
+// 已经选满时不做改动，返回 false。
 export function togglePick(songId) {
-  const unit = getSong(songId)?.unit;
-  if (!unit) return;
+  const { unit } = getSong(songId);
   const picks = getPicks(unit);
   if (picks.includes(songId)) ranks[unit.id] = picks.filter(id => id !== songId);
   else if (picks.length < pickLimit(unit)) ranks[unit.id] = [...picks, songId];
-  else return;
+  else return false;
   write('ranks', ranks);
+  return true;
 }
 
+// 返回清掉的内容，可以交给 restorePicks 恢复。
 export function clearPicks(units) {
+  const cleared = Object.fromEntries(units.map(unit => [unit.id, getPicks(unit)]));
   for (const unit of units) delete ranks[unit.id];
+  write('ranks', ranks);
+  return cleared;
+}
+
+export function restorePicks(cleared) {
+  Object.assign(ranks, cleared);
   write('ranks', ranks);
 }
 

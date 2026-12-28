@@ -1,34 +1,39 @@
-import { closeDialog, showDialog } from '../components/dialog.js';
-import { $, escapeHtml } from '../dom.js';
-import { NAME_LIMIT, clampName, getPerson, hasSavedPerson, setPerson } from '../store.js';
+import { closeDialog, openDialog } from '../components/dialog.js';
+import { escapeHtml } from '../dom.js';
+import { clampName, getPerson, setPerson } from '../store.js';
+
+export const nameInput = attributes =>
+  `<input type="text" name="nickname" value="${escapeHtml(getPerson())}" placeholder="选填，最多 15 个字" autocomplete="off" enterkeyhint="done" ${attributes}>`;
+
+// 输入法选字期间不处理，选完再截断。
+export function watchName(input, onInput) {
+  const update = () => {
+    const name = clampName(input.value);
+    if (name !== input.value) input.value = name;
+    onInput?.(name);
+  };
+  input.addEventListener('input', event => {
+    if (!event.isComposing) update();
+  });
+  input.addEventListener('compositionend', update);
+}
 
 export function openNameDialog(onSaved) {
-  showDialog(`
-    <h2 id="modalTitle">填表人：</h2>
-    <input id="nameInput" type="text" value="${escapeHtml(getPerson())}" placeholder="输入昵称（选填）" autocomplete="off">
-    <p class="muted" id="nameCount"></p>
-    <p class="muted">无需选完所有组合，只选择部分组合也可以直接导出喜好表。</p>
-    <div class="actions">
-      <button class="soft" id="skipName">关闭</button>
-      <button class="primary" id="saveName">确认</button>
-    </div>`);
-  const input = $('nameInput');
-  const limit = () => {
-    input.value = clampName(input.value);
-    $('nameCount').textContent = `${Array.from(input.value).length}/${NAME_LIMIT}`;
-  };
-  limit();
-  input.oninput = limit;
-  $('skipName').onclick = () => {
-    if (!hasSavedPerson()) setPerson(getPerson());
-    closeDialog();
-  };
-  $('saveName').onclick = () => {
+  const dialog = openDialog({
+    title: '昵称',
+    content: `
+      <form>
+        ${nameInput('aria-labelledby="dialogTitle" autofocus')}
+        <div class="dialog-actions"><button class="primary">保存</button></div>
+      </form>`,
+  });
+  if (!dialog) return;
+  const input = dialog.querySelector('input');
+  watchName(input);
+  dialog.querySelector('form').onsubmit = event => {
+    event.preventDefault();
     setPerson(input.value);
-    onSaved();
     closeDialog();
-  };
-  input.onkeydown = event => {
-    if (event.key === 'Enter') $('saveName').click();
+    onSaved();
   };
 }

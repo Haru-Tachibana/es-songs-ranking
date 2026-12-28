@@ -1,14 +1,14 @@
-import { agencies, others } from '../catalog.js';
-import { agencyTile, otherTile } from '../components/tile.js';
+import { groups } from '../catalog.js';
+import { unitTile } from '../components/tile.js';
+import { escapeHtml } from '../dom.js';
+import { hasAnyPicks } from '../store.js';
 
-const heading = (title, key, className = '') => `
-  <div class="sectionhead ${className} category-heading">
-    <h2>${title}</h2>
-    <button type="button" class="soft clear-category-btn" data-action="clear-category" data-key="${key}">清除所选类别中歌曲</button>
-  </div>`;
+const groupSection = group => `
+  <section class="group">
+    <h2>${group.logo ? `<img class="agency-logo" src="${escapeHtml(group.logo)}" alt="">` : ''}${escapeHtml(group.name)}</h2>
+    <div class="tiles">${group.units.map(unitTile).join('')}</div>
+  </section>`;
 
 export const homeView = () => `
-  ${heading('事务所', 'agencies')}
-  <div class="tiles">${agencies.map(agencyTile).join('')}</div>
-  ${heading(others.name, 'others', 'other-heading')}
-  <div class="tiles">${others.units.map(otherTile).join('')}</div>`;
+  ${groups.map(groupSection).join('')}
+  ${hasAnyPicks() ? '<button type="button" class="text-button clear-ranking" data-action="clear-ranking">清空排名</button>' : ''}`;

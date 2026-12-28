@@ -41,7 +41,10 @@ export async function loadImages(urls) {
   };
 }
 
-export const missingText = count => `有 ${count} 张图没加载出来，关掉后重新导出一次`;
+const rootStyle = getComputedStyle(document.documentElement);
+
+// 读取 css/colors.css 里的颜色，例如 color('sand-12')。
+export const color = name => rootStyle.getPropertyValue(`--${name}`).trim();
 
 export function createCanvas(width, height, scale) {
   const canvas = document.createElement('canvas');
@@ -51,7 +54,7 @@ export function createCanvas(width, height, scale) {
   ctx.scale(canvas.width / width, canvas.height / height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.fillStyle = '#f8f4eb';
+  ctx.fillStyle = color('gold-2');
   ctx.fillRect(0, 0, width, height);
   return { canvas, ctx };
 }

@@ -1,42 +1,67 @@
 :root {
-  --bg: #f8f4eb;
-  --paper: #fffcf6;
-  --ink: #514b43;
-  --muted: #8c8174;
-  --line: #e7ded0;
-  --accent: #a88d65;
+  --text-small: 12px;
+  --text-body: 14px;
+  --text-large: 16px;
+  --text-title: 24px;
+  --border: 0.5px solid var(--sand-6);
+  --motion: 250ms ease-out;
 }
 
 * {
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scrollbar-gutter: stable;
+  background: var(--gold-2);
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
-  background: radial-gradient(ellipse at 20% 0%,#fffdf6,transparent 65%),var(--bg);
-  color: var(--ink);
-  font: 15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Microsoft YaHei",sans-serif;
-  min-height: 100vh;
+  color: var(--sand-12);
+  font: var(--text-body)/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: var(--text-large);
+  font-weight: 600;
+}
+
+small,
+.muted {
+  color: var(--sand-11);
+  font-size: var(--text-small);
 }
 
 button,
 input,
-select {
+textarea {
   font: inherit;
+  color: inherit;
 }
 
 button {
-  cursor: pointer;
-  color: inherit;
-  background: transparent;
+  padding: 0;
   border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #b8a17c;
-  outline-offset: 3px;
 }
 
 button:disabled {
@@ -44,57 +69,158 @@ button:disabled {
 }
 
 a {
-  color: #847051;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-8);
+  outline-offset: 2px;
+}
+
+.primary,
+.secondary {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* gold-9 配浅色字只有 3.6:1，看不清，所以实色按钮用 gold-11。 */
+.primary {
+  background: var(--gold-11);
+  color: var(--gold-1);
+}
+
+.primary:disabled {
+  background: var(--sand-3);
+  color: var(--sand-9);
+}
+
+.secondary {
+  background: var(--gold-3);
+  color: var(--sand-12);
+  font-weight: 400;
+}
+
+.text-button {
+  min-height: 40px;
+  color: var(--sand-11);
   text-decoration: underline;
+  text-decoration-color: var(--sand-7);
   text-underline-offset: 3px;
 }
 
-h1 {
-  font-size: clamp(23px,5vw,33px);
-  letter-spacing: .045em;
+.icon-button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--sand-11);
+}
+
+.icon-button svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button:disabled {
+  color: var(--sand-7);
+}
+
+/* 外圈圆角 8，内边距 2，里面圆角 6。 */
+.segments {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--gold-3);
+}
+
+.segments button {
+  flex: 1;
+  min-height: 36px;
+  border-radius: 6px;
+  color: var(--sand-11);
+}
+
+.segments button[aria-pressed='true'] {
+  background: var(--sand-1);
+  color: var(--sand-12);
   font-weight: 600;
-  margin: 3px 0;
 }
 
-h2 {
-  font-size: 19px;
+.segments .count {
+  margin-left: 8px;
+  font-weight: 400;
+}
+
+.count {
+  color: var(--sand-11);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.count.has-picks {
+  color: var(--sand-12);
   font-weight: 600;
-  margin: 0 0 6px;
 }
 
-p {
-  margin: 0;
+.cover {
+  display: block;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--sand-4);
+  object-fit: cover;
 }
 
-.muted {
-  color: var(--muted);
-  font-size: 12px;
+.cover.failed {
+  object-position: -999px;
 }
 
-.screen {
-  animation: zoom .28s cubic-bezier(.2,.75,.3,1) both;
-  transform-origin: var(--origin,50% 50%);
+.song-text {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
 }
 
-@keyframes zoom {
-  from {
-    opacity: .15;
-    transform: scale(.92);
+.song-text strong,
+.song-text small {
+  display: block;
+}
+
+.song-text strong {
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .primary:not(:disabled):hover {
+    background: var(--gold-12);
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+
+  .secondary:hover,
+  .icon-button:not(:disabled):hover {
+    background: var(--gold-4);
+  }
+
+  .text-button:hover {
+    color: var(--sand-12);
   }
 }
 
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   * {
-    animation: none!important;
-    transition: none!important;
+    animation: none !important;
+    transition: none !important;
   }
-}
-
-.sub {
-  color: #a3937e;
-  font-size: 11px;
 }

@@ -1,7 +1,7 @@
 import { getSong, groups, others, withSubunits } from '../catalog.js';
 import { getReview, getReviewOrder } from '../store.js';
 import { splitText } from '../text.js';
-import { createCanvas, fillRounded, loadImages, toJpeg } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, toJpeg } from './canvas.js';
 
 export const REVIEW_TITLE = '个人向es乐评';
 
@@ -17,9 +17,9 @@ const TEXT_WIDTH = 357;
 const LINE = 30;
 const TITLE_LINE = 33;
 
-const DARK = '#574d40';
-const SOFT = '#736452';
-const WOOD = '#90785c';
+const DARK = color('sand-12');
+const SOFT = color('sand-11');
+const WOOD = color('gold-11');
 
 const font = (size, bold = false) =>
   `${bold ? 700 : 400} ${size}px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif`;
@@ -103,9 +103,9 @@ function painter(ctx) {
       ctx.textAlign = align;
       ctx.fillText(text, x, y, max);
     },
-    line(x1, y1, x2, y2, color = '#ece2d4') {
+    line(x1, y1, x2, y2, stroke = color('gold-5')) {
       ctx.beginPath();
-      ctx.strokeStyle = color;
+      ctx.strokeStyle = stroke;
       ctx.lineWidth = 1.4;
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
@@ -123,7 +123,7 @@ function drawSection(ctx, { label, line }, { group, y }) {
     label(group.name, end + 22, y + 31, 21, WOOD, { bold: true });
     end += 22 + ctx.measureText(group.name).width;
   }
-  line(end + 22, y + 31, WIDTH - 43, y + 31, '#e4d9c9');
+  line(end + 22, y + 31, WIDTH - 43, y + 31, color('gold-6'));
 }
 
 function drawUnitName(ctx, { label }, unit, logo, cy) {
@@ -136,11 +136,11 @@ function drawUnitName(ctx, { label }, unit, logo, cy) {
     ctx.drawImage(logo, middle - width / 2, cy - height / 2, width, height);
   } else if (unit.serifName) {
     ctx.font = '600 28px Georgia,"Times New Roman",serif';
-    ctx.fillStyle = unit.color;
+    ctx.fillStyle = color(`${unit.color}-11`);
     ctx.textAlign = 'center';
     ctx.fillText(unit.name, middle, cy, 174);
   } else {
-    label(unit.name, middle, cy, 28, unit.color, { align: 'center', bold: true, max: 174 });
+    label(unit.name, middle, cy, 28, color(`${unit.color}-11`), { align: 'center', bold: true, max: 174 });
   }
 }
 
@@ -156,7 +156,7 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
     ctx.drawImage(cover, x, coverY, COVER, COVER);
     ctx.restore();
   } else {
-    fillRounded(ctx, x, coverY, COVER, COVER, 12, '#eee6da');
+    fillRounded(ctx, x, coverY, COVER, COVER, 12, color('gold-4'));
     label('♫', x + COVER / 2, coverY + COVER / 2, 30, WOOD, { align: 'center' });
   }
   title.forEach((text, i) =>
@@ -186,10 +186,10 @@ export async function drawReviewPage(rows, author) {
   ctx.textBaseline = 'middle';
 
   paint.label(REVIEW_TITLE, WIDTH / 2, 65, 46, DARK, { align: 'center', bold: true, max: 900 });
-  paint.label(`填表人：${author}`, WIDTH - 53, 85, 22, '#8b7d6a', { align: 'right', max: 370 });
+  paint.label(`填表人：${author}`, WIDTH - 53, 85, 22, color('sand-11'), { align: 'right', max: 370 });
   for (const section of sections) drawSection(ctx, paint, section);
   for (const band of bands) {
-    fillRounded(ctx, MARGIN, band.y, WIDTH - 2 * MARGIN, band.height, 20, '#fffcf7');
+    fillRounded(ctx, MARGIN, band.y, WIDTH - 2 * MARGIN, band.height, 20, color('sand-1'));
     drawUnitName(ctx, paint, band.unit, images.get(band.unit.logo), band.y + band.height / 2);
     paint.line(FIRST_COLUMN - 22, band.y + 23, FIRST_COLUMN - 22, band.y + band.height - 23);
     for (const row of band.rows) {
