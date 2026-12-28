@@ -1,0 +1,36 @@
+export default {
+  id: 'mellow-dear-us',
+  name: 'MELLOW DEAR US',
+  color: '#b0a18d',
+  logo: 'assets/logos/mellow-dear-us.webp',
+  pickLimit: 3,
+  songs: [
+    {
+      id: 's0169',
+      title: '醇爱沉沦',
+      original: 'Mellow Addiction',
+      date: '2026-11-09',
+      kind: '官方追加',
+      source: '国服官方公告/视频',
+      cover: 'assets/covers/mellow-dear-us/s0169.webp',
+    },
+    {
+      id: 's0170',
+      title: '泡泡糖之舞',
+      original: 'BUBBLE GUM DANCE',
+      date: '2026-08-08',
+      kind: '官方活动',
+      source: '国服官方公告/视频',
+      cover: 'assets/covers/mellow-dear-us/s0170.webp',
+    },
+    {
+      id: 's0171',
+      title: '致爱世界',
+      original: 'Dear World',
+      date: '2026-05-25',
+      kind: '仅MV，后续官方极难可挑战',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/mellow-dear-us/s0171.webp',
+    },
+  ],
+};

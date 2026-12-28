@@ -1,0 +1,70 @@
+const TIMEOUT = 20000;
+const ATTEMPTS = 3;
+
+function loadOnce(url) {
+  return new Promise((resolve, reject) => {
+    const image = new Image();
+    const timer = setTimeout(() => {
+      image.src = '';
+      reject(new Error('timeout'));
+    }, TIMEOUT);
+    image.onload = () => {
+      clearTimeout(timer);
+      resolve(image);
+    };
+    image.onerror = () => {
+      clearTimeout(timer);
+      reject(new Error('error'));
+    };
+    image.src = url;
+  });
+}
+
+async function loadImage(url) {
+  for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
+    try {
+      return await loadOnce(url);
+    } catch {
+      if (attempt < ATTEMPTS) await new Promise(resolve => setTimeout(resolve, attempt * 500));
+    }
+  }
+  return null;
+}
+
+// 返回 { images: Map<url, Image>, missing: 没加载出来的数量 }
+export async function loadImages(urls) {
+  const unique = [...new Set(urls.filter(Boolean))];
+  const loaded = await Promise.all(unique.map(async url => [url, await loadImage(url)]));
+  return {
+    images: new Map(loaded.filter(([, image]) => image)),
+    missing: loaded.filter(([, image]) => !image).length,
+  };
+}
+
+export const missingText = count => `有 ${count} 张图没加载出来，关掉后重新导出一次`;
+
+export function createCanvas(width, height, scale) {
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.floor(width * scale);
+  canvas.height = Math.floor(height * scale);
+  const ctx = canvas.getContext('2d');
+  ctx.scale(canvas.width / width, canvas.height / height);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.fillStyle = '#f8f4eb';
+  ctx.fillRect(0, 0, width, height);
+  return { canvas, ctx };
+}
+
+export function fillRounded(ctx, x, y, width, height, radius, fill) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+
+export async function toJpeg(canvas, quality) {
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+  if (!blob) throw new Error('图片生成失败');
+  return blob;
+}

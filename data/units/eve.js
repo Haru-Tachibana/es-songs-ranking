@@ -1,0 +1,36 @@
+export default {
+  id: 'eve',
+  name: 'Eve',
+  color: '#b29d80',
+  logo: 'assets/logos/eve.webp',
+  pickLimit: 3,
+  songs: [
+    {
+      id: 's0038',
+      title: '晴朗笑容！',
+      original: 'Sunlit Smile!',
+      date: '2021-04-19',
+      kind: '通常',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/eden/s0026.webp',
+    },
+    {
+      id: 's0072',
+      title: '诱入陷阱',
+      original: 'Trap For You',
+      date: '2023-02-06',
+      kind: '通常',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/eden/s0014.webp',
+    },
+    {
+      id: 's0147',
+      title: '红宝石之爱',
+      original: 'Ruby Love',
+      date: '2023-08-06',
+      kind: '活动',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/eve/s0147.webp',
+    },
+  ],
+};

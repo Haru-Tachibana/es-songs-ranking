@@ -1,0 +1,36 @@
+export default {
+  id: 'adam',
+  name: 'Adam',
+  color: '#8c86ab',
+  logo: 'assets/logos/adam.webp',
+  pickLimit: 3,
+  songs: [
+    {
+      id: 's0051',
+      title: '终末之兽',
+      original: 'The Beast of the End',
+      date: '2021-10-04',
+      kind: '通常',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/eden/s0026.webp',
+    },
+    {
+      id: 's0078',
+      title: '统治者的真理',
+      original: "Ruler's Truth",
+      date: '2022-06-12',
+      kind: '通常',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/eden/s0014.webp',
+    },
+    {
+      id: 's0146',
+      title: '绯魂交融',
+      original: 'Melting Rouge Soul',
+      date: '2023-08-06',
+      kind: '活动',
+      source: '萌娘百科曲目表',
+      cover: 'assets/covers/adam/s0146.webp',
+    },
+  ],
+};
