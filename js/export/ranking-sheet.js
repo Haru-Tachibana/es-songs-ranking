@@ -1,4 +1,5 @@
 import { getSong, groups, others, pickLimit, withSubunits } from '../catalog.js';
+import { bodyFont, loadFonts, titleFont } from '../fonts.js';
 import { getPerson, getPicks } from '../store.js';
 import { color, createCanvas, fillRounded, loadImages, toJpeg, unitTextColor } from './canvas.js';
 
@@ -16,7 +17,7 @@ function fillEllipsis(ctx, text, x, y, max) {
 }
 
 function fillTitle(ctx, title, x, y, max) {
-  ctx.font = '500 22px sans-serif';
+  ctx.font = bodyFont(22, 500);
   const lines = [''];
   for (const char of title) {
     const line = lines.at(-1);
@@ -41,7 +42,7 @@ function drawUnitName(ctx, unit, logo, cy) {
   ctx.fillStyle = unitTextColor(unit);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.font = unit.serifName ? '600 24px Georgia,"Times New Roman",serif' : '500 24px sans-serif';
+  ctx.font = unit.serifName ? '600 24px Georgia,"Times New Roman",serif' : titleFont(24);
   ctx.fillText(unit.name, 165, cy);
   ctx.restore();
 }
@@ -57,20 +58,20 @@ function drawEmptySlot(ctx, x, y) {
   ctx.stroke();
   ctx.restore();
   ctx.fillStyle = color('gold-8');
-  ctx.font = '20px sans-serif';
+  ctx.font = bodyFont(20);
   ctx.fillText('—', x + 65, y + 59);
 }
 
 function drawSlot(ctx, index, song, cover, x, y) {
   ctx.fillStyle = color('gold-11');
-  ctx.font = '600 15px sans-serif';
+  ctx.font = bodyFont(15, 600);
   ctx.fillText(`TOP ${index + 1}`, x, y + 24);
   if (!song) return drawEmptySlot(ctx, x, y);
   if (cover) ctx.drawImage(cover, x, y + 30, COVER, COVER);
   else {
     fillRounded(ctx, x, y + 30, COVER, COVER, 7, color('gold-4'));
     ctx.fillStyle = color('gold-9');
-    ctx.font = '23px sans-serif';
+    ctx.font = bodyFont(23);
     ctx.fillText('♫', x + 15, y + 64);
   }
   ctx.fillStyle = color('sand-12');
@@ -88,9 +89,16 @@ export async function drawRanking(showEmpty) {
 
   const units = sections.flatMap(section => section.units);
   const songs = units.flatMap(getPicks).map(getSong);
-  const { images, missing } = await loadImages([
-    ...songs.map(song => song.cover),
-    ...units.map(unit => unit.logo),
+  const text = [
+    RANKING_TITLE,
+    `填表人：${getPerson()}事务所TOP 0123456789—…♫`,
+    ...sections.map(section => section.group.name),
+    ...units.map(unit => unit.name),
+    ...songs.map(song => song.title),
+  ].join('');
+  const [{ images, missing }] = await Promise.all([
+    loadImages([...songs.map(song => song.cover), ...units.map(unit => unit.logo)]),
+    loadFonts(text),
   ]);
 
   const hasAgencies = sections.some(({ group }) => group !== others);
@@ -101,24 +109,24 @@ export async function drawRanking(showEmpty) {
 
   ctx.textAlign = 'center';
   ctx.fillStyle = color('sand-12');
-  ctx.font = '600 47px sans-serif';
+  ctx.font = titleFont(47);
   ctx.fillText(RANKING_TITLE, WIDTH / 2, 76);
   ctx.textAlign = 'right';
   ctx.fillStyle = color('sand-11');
-  ctx.font = '24px sans-serif';
+  ctx.font = bodyFont(24);
   ctx.fillText(`填表人：${getPerson()}`, WIDTH - 58, 119);
   ctx.textAlign = 'left';
 
   let y = 152;
   if (hasAgencies) {
     ctx.fillStyle = color('sand-12');
-    ctx.font = '600 29px sans-serif';
+    ctx.font = titleFont(29);
     ctx.fillText('事务所', 50, y + 32);
     y += 48;
   }
   for (const { group, units } of sections) {
     ctx.fillStyle = group === others ? color('sand-12') : color('sand-11');
-    ctx.font = group === others ? '600 29px sans-serif' : '600 22px sans-serif';
+    ctx.font = titleFont(group === others ? 29 : 22);
     ctx.fillText(group.name, 50, y + 32);
     y += 58;
     for (const unit of units) {

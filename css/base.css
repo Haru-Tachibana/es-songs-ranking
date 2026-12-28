@@ -1,4 +1,6 @@
 :root {
+  --font-body: Nunito, 'Chiron GoRound', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+  --font-title: Xiaolai, var(--font-body);
   --text-small: 12px;
   --text-body: 14px;
   --text-large: 16px;
@@ -27,7 +29,19 @@ html:has(dialog[open]) {
 body {
   margin: 0;
   color: var(--sand-12);
-  font: var(--text-body)/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+  font: var(--text-body)/1.5 var(--font-body);
+}
+
+:lang(ja) {
+  font-family: Nunito, 'Kiwi Maru', 'Chiron GoRound', system-ui, sans-serif;
+}
+
+/* 小赖只有一种粗细。 */
+h1,
+h2,
+.unit-name {
+  font-family: var(--font-title);
+  font-weight: 400;
 }
 
 h1,
@@ -39,7 +53,6 @@ p {
 
 h2 {
   font-size: var(--text-large);
-  font-weight: 600;
 }
 
 small,
