@@ -1,7 +1,7 @@
 export default {
   id: 'crazy-b',
   name: 'Crazy:B',
-  color: '#c8aa65',
+  color: '#ffd400',
   logo: 'assets/logos/crazy-b.webp',
   pickLimit: 3,
   songs: [

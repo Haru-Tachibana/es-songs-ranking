@@ -9,6 +9,9 @@ export const withSubunits = unit => [unit, ...(unit.subunits ?? [])];
 
 export const allUnits = groups.flatMap(group => group.units.flatMap(withSubunits));
 
+// 首页上的那一级：小队返回它所属的组合，其他返回自己。
+export const getParent = unit => allUnits.find(parent => parent.subunits?.includes(unit)) ?? unit;
+
 const unitsById = new Map(allUnits.map(unit => [unit.id, unit]));
 const songsById = new Map();
 for (const unit of allUnits) {

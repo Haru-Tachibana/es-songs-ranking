@@ -1,7 +1,7 @@
 export default {
   id: 'special-for-princess',
   name: 'Special for Princess!',
-  color: '#d7a6b5',
+  color: '#e6b8d2',
   logo: 'assets/logos/special-for-princess.webp',
   pickLimit: 3,
   songs: [

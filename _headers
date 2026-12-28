@@ -1,0 +1,11 @@
+# Cloudflare Pages 的缓存时间。没写到的文件（网页、脚本、歌曲数据）每次都会检查更新。
+
+# 封面和 logo：7 天内直接用本地的；之后 30 天内先显示旧图，同时在后台更新。
+/assets/covers/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/assets/logos/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+
+# 字体：存一年，不再检查。改字体时要换文件名。
+/assets/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable

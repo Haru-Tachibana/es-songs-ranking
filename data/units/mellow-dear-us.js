@@ -1,7 +1,7 @@
 export default {
   id: 'mellow-dear-us',
   name: 'MELLOW DEAR US',
-  color: '#b0a18d',
+  color: '#4d2118',
   logo: 'assets/logos/mellow-dear-us.webp',
   pickLimit: 3,
   songs: [

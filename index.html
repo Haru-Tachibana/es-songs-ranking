@@ -3,73 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f8f4eb">
+  <meta name="theme-color" content="#faf9f2">
   <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta name="description" content="非官方、非营利的个人歌曲喜好记录及同好交流工具。">
   <title>个人向es歌曲喜好表</title>
+  <link rel="preload" href="assets/fonts/chiron-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/xiaolai-site.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/colors.css">
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/page.css">
   <link rel="stylesheet" href="css/dialog.css">
-  <link rel="stylesheet" href="css/review.css">
-  <link rel="stylesheet" href="css/export.css">
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
   <header>
-    <div>
-      <div class="eyebrow">ENSEMBLE STARS!! · FAN PLAYLIST</div>
-      <h1>个人向es歌曲喜好表</h1>
-      <p class="muted" id="subtitle"></p>
-      <div class="home-clear-wrap" id="homeClearWrap"><button class="soft home-clear-btn" id="clearAllBtn">全部清除</button></div>
-    </div>
-    <button class="pill" id="nameBtn">填表人</button>
+    <h1><button type="button" id="homeButton" title="回到首页">个人向es歌曲喜好表</button></h1>
+    <button type="button" class="secondary" id="nameButton"></button>
   </header>
 
   <main>
-    <div class="progress">
-      <span id="progressText"></span>
-      <div class="track"><div class="bar" id="bar"></div></div>
-    </div>
     <div id="screen"></div>
-    <div class="resetline"><button class="soft" id="resetRank">清空排名</button></div>
     <section class="site-legal" id="siteLegal" aria-label="网站性质及版权声明">
-      <p>非官方 · 非营利 · 同好交流</p>
+      <p>非官方、非营利、同好交流</p>
       <p>相关游戏素材及歌曲封面的知识产权归各自权利人所有。请支持正版。</p>
       <div class="legal-links">
-        <button class="legal-link" id="legalBtn" type="button">版权及使用声明</button>
-        <span aria-hidden="true">·</span>
+        <button type="button" id="legalButton">版权及使用声明</button>
         <a href="mailto:maotouyingzhaozhao@gmail.com">联系与反馈</a>
       </div>
     </section>
   </main>
 
-  <footer class="bottom">
-    <div class="bottominner">
-      <button class="soft" id="homeBtn">⌂ 首页</button>
-      <span class="muted" id="personText"></span>
-      <button class="primary" id="exportBtn">导出喜好表<span class="format-label"> JPG</span></button>
-      <button class="primary" id="reviewExport">导出乐评表<span class="format-label"> JPG</span></button>
+  <footer>
+    <div class="footer-content">
+      <div class="progress">
+        <span id="progressText"></span>
+        <div class="track"><div class="bar" id="bar"></div></div>
+      </div>
+      <button type="button" class="primary" id="exportButton">导出</button>
     </div>
   </footer>
 
-  <div id="modal" class="overlay" hidden>
-    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="dialog"></div>
-  </div>
-  <div id="toast" class="toast" hidden></div>
-
-  <dialog id="reviewLayer" aria-label="歌曲评语">
-    <div id="reviewShade"></div>
-    <div id="reviewMorph" aria-hidden="true">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round" fill="var(--bg)"><path d="M12 1.7C18.75 1.7 23 5.35 23 10.95C23 16.3 18.46 19.86 12.15 19.86Q11.04 19.86 10.1 19.68Q7.56 21.92 4.57 22.05Q3.75 22.08 4.19 21.31Q5.05 19.98 5.1 18.15C2.5 16.54 1 14.19 1 10.95C1 5.47 5.25 1.7 12 1.7Z"/><g fill="currentColor" stroke="none"><circle cx="7.6" cy="11" r="1.12"/><circle cx="12" cy="11" r="1.12"/><circle cx="16.4" cy="11" r="1.12"/></g></svg>
-    </div>
-    <div id="reviewCard">
-      <div id="reviewInside">
-        <button type="button" id="reviewMinus" autofocus aria-label="收起评语"></button>
-        <textarea id="reviewField" aria-label="歌曲评语" aria-describedby="reviewCount" placeholder="amazing...!在这里畅所欲言吧~"></textarea>
-        <span id="reviewCount">0/100</span>
-      </div>
-    </div>
-  </dialog>
+  <dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+  <div id="toast" class="toast" role="status" popover="manual" hidden></div>
 </body>
 </html>

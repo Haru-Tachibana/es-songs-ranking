@@ -1,10 +1,9 @@
 export default {
   id: 'double-face',
   name: 'Double Face',
-  color: '#8c9b99',
+  color: '#2b4f54',
   logo: 'assets/logos/double-face.webp',
   pickLimit: 3,
-  historical: true,
   songs: [
     {
       id: 's0049',

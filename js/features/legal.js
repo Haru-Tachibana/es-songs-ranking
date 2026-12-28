@@ -1,10 +1,8 @@
-import { closeDialog, showDialog } from '../components/dialog.js';
-import { $ } from '../dom.js';
+import { openDialog } from '../components/dialog.js';
 
 const content = `
   <div class="legal-content">
-    <p class="legal-label">非官方 · 非营利 · 同好交流</p>
-    <h2 id="modalTitle">关于本站及版权声明</h2>
+    <p class="legal-label">非官方、非营利、同好交流</p>
     <h3>一、网站性质</h3>
     <p>本站为《偶像梦幻祭2》玩家自主制作的非官方、非营利性同好交流工具，旨在帮助玩家整理个人歌曲偏好、生成个性化歌曲喜好表，并供玩家之间进行学习、欣赏、讨论及交流。</p>
     <p>本站与《偶像梦幻祭》《偶像梦幻祭2》官方、乐元素（Happy Elements）及其他相关权利人不存在官方隶属、合作、赞助或认可关系。</p>
@@ -25,10 +23,6 @@ const content = `
     <p>如相关权利人认为本站的任何内容、素材或功能存在未经授权的使用或其他侵害合法权益的情形，请通过下方联系方式告知本站维护者。本站将在收到相关通知后及时核实，并根据具体情况采取删除、替换、停止提供相关功能等必要措施。</p>
     <p>联系邮箱：<a href="mailto:maotouyingzhaozhao@gmail.com">maotouyingzhaozhao@gmail.com</a></p>
     <p class="legal-note">感谢各位【制作人】的理解与支持，也感谢各位创作者为我们带来的优秀作品。</p>
-  </div>
-  <div class="actions"><button class="primary" id="closeLegal" type="button">关闭</button></div>`;
+  </div>`;
 
-export function openLegal() {
-  showDialog(content);
-  $('closeLegal').onclick = closeDialog;
-}
+export const openLegal = () => openDialog({ title: '关于本站及版权声明', content, className: 'legal-dialog' });

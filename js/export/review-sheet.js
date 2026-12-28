@@ -1,7 +1,8 @@
 import { getSong, groups, others, withSubunits } from '../catalog.js';
+import { bodyFont, loadFonts, titleFont } from '../fonts.js';
 import { getReview, getReviewOrder } from '../store.js';
 import { splitText } from '../text.js';
-import { createCanvas, fillRounded, loadImages, toJpeg } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor } from './canvas.js';
 
 export const REVIEW_TITLE = '个人向es乐评';
 
@@ -17,12 +18,10 @@ const TEXT_WIDTH = 357;
 const LINE = 30;
 const TITLE_LINE = 33;
 
-const DARK = '#574d40';
-const SOFT = '#736452';
-const WOOD = '#90785c';
-
-const font = (size, bold = false) =>
-  `${bold ? 700 : 400} ${size}px "Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif`;
+const DARK = color('sand-12');
+const SOFT = color('sand-11');
+const WOOD = color('gold-11');
+const songFont = size => bodyFont(size, 700);
 
 function chunk(list, size) {
   const chunks = [];
@@ -79,9 +78,9 @@ function measure(rows) {
     if (bands.at(-1)?.unit !== unit) bands.push({ unit, y, rows: [] });
     const band = bands.at(-1);
     const items = entries.map(({ song, review }) => {
-      ctx.font = font(25, true);
+      ctx.font = songFont(25);
       const title = wrap(ctx, song.title, TEXT_WIDTH);
-      ctx.font = font(20);
+      ctx.font = bodyFont(20);
       return { song, title, body: wrap(ctx, review, TEXT_WIDTH) };
     });
     const titleHeight = TITLE_LINE * Math.max(...items.map(item => item.title.length));
@@ -97,15 +96,15 @@ function measure(rows) {
 
 function painter(ctx) {
   return {
-    label(text, x, y, size, fill, { align = 'left', bold = false, max = 1730 } = {}) {
-      ctx.font = font(size, bold);
+    label(text, x, y, size, fill, { align = 'left', font = bodyFont, max = 1730 } = {}) {
+      ctx.font = font(size);
       ctx.fillStyle = fill;
       ctx.textAlign = align;
       ctx.fillText(text, x, y, max);
     },
-    line(x1, y1, x2, y2, color = '#ece2d4') {
+    line(x1, y1, x2, y2, stroke = color('gold-5')) {
       ctx.beginPath();
-      ctx.strokeStyle = color;
+      ctx.strokeStyle = stroke;
       ctx.lineWidth = 1.4;
       ctx.moveTo(x1, y1);
       ctx.lineTo(x2, y2);
@@ -117,13 +116,13 @@ function painter(ctx) {
 function drawSection(ctx, { label, line }, { group, y }) {
   const isOther = group === others;
   const title = isOther ? group.name : '事务所';
-  label(title, 49, y + 30, 26, DARK, { bold: true });
+  label(title, 49, y + 30, 26, DARK, { font: titleFont });
   let end = 49 + ctx.measureText(title).width;
   if (!isOther) {
-    label(group.name, end + 22, y + 31, 21, WOOD, { bold: true });
+    label(group.name, end + 22, y + 31, 21, WOOD, { font: titleFont });
     end += 22 + ctx.measureText(group.name).width;
   }
-  line(end + 22, y + 31, WIDTH - 43, y + 31, '#e4d9c9');
+  line(end + 22, y + 31, WIDTH - 43, y + 31, color('gold-6'));
 }
 
 function drawUnitName(ctx, { label }, unit, logo, cy) {
@@ -136,11 +135,11 @@ function drawUnitName(ctx, { label }, unit, logo, cy) {
     ctx.drawImage(logo, middle - width / 2, cy - height / 2, width, height);
   } else if (unit.serifName) {
     ctx.font = '600 28px Georgia,"Times New Roman",serif';
-    ctx.fillStyle = unit.color;
+    ctx.fillStyle = unitTextColor(unit);
     ctx.textAlign = 'center';
     ctx.fillText(unit.name, middle, cy, 174);
   } else {
-    label(unit.name, middle, cy, 28, unit.color, { align: 'center', bold: true, max: 174 });
+    label(unit.name, middle, cy, 28, unitTextColor(unit), { align: 'center', font: titleFont, max: 174 });
   }
 }
 
@@ -150,23 +149,22 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
   const coverY = row.y + (row.height - COVER) / 2;
   if (cover) {
     ctx.save();
-    ctx.beginPath();
-    ctx.roundRect(x, coverY, COVER, COVER, 12);
+    roundedPath(ctx, x, coverY, COVER, COVER, 12);
     ctx.clip();
     ctx.drawImage(cover, x, coverY, COVER, COVER);
     ctx.restore();
   } else {
-    fillRounded(ctx, x, coverY, COVER, COVER, 12, '#eee6da');
+    fillRounded(ctx, x, coverY, COVER, COVER, 12, color('gold-4'));
     label('♫', x + COVER / 2, coverY + COVER / 2, 30, WOOD, { align: 'center' });
   }
   title.forEach((text, i) =>
-    label(text, textX, textY + 16.5 + TITLE_LINE * i, 25, DARK, { bold: true, max: TEXT_WIDTH }),
+    label(text, textX, textY + 16.5 + TITLE_LINE * i, 25, DARK, { font: songFont, max: TEXT_WIDTH }),
   );
 
   let firstLine = textY + row.titleHeight + 8 + (row.bodyHeight - (body.length - 1) * LINE) / 2;
   if (body.length <= 4) {
     // 短评语按实际字形高度和封面居中对齐。
-    ctx.font = font(20);
+    ctx.font = bodyFont(20);
     const ascent = ctx.measureText(body[0] || '乐').actualBoundingBoxAscent;
     const descent = ctx.measureText(body.at(-1) || '乐').actualBoundingBoxDescent;
     firstLine = coverY + COVER / 2 - ((body.length - 1) * LINE) / 2 + (ascent - descent) / 2;
@@ -175,6 +173,10 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
 }
 
 export async function drawReviewPage(rows, author) {
+  // 换行位置按字宽计算，要等字体下载好才能量。
+  const titleText = rows.flatMap(({ group, unit }) => [group.name, unit.name]);
+  const bodyText = rows.flatMap(({ entries }) => entries.flatMap(({ song, review }) => [song.title, review]));
+  await loadFonts(`${REVIEW_TITLE}事务所${titleText.join('')}`, `填表人：${author}♫乐${bodyText.join('')}`);
   const { sections, bands, height } = measure(rows);
   const { images, missing } = await loadImages([
     ...bands.map(band => band.unit.logo),
@@ -185,11 +187,11 @@ export async function drawReviewPage(rows, author) {
   const paint = painter(ctx);
   ctx.textBaseline = 'middle';
 
-  paint.label(REVIEW_TITLE, WIDTH / 2, 65, 46, DARK, { align: 'center', bold: true, max: 900 });
-  paint.label(`填表人：${author}`, WIDTH - 53, 85, 22, '#8b7d6a', { align: 'right', max: 370 });
+  paint.label(REVIEW_TITLE, WIDTH / 2, 65, 46, DARK, { align: 'center', font: titleFont, max: 900 });
+  paint.label(`填表人：${author}`, WIDTH - 53, 85, 22, color('sand-11'), { align: 'right', max: 370 });
   for (const section of sections) drawSection(ctx, paint, section);
   for (const band of bands) {
-    fillRounded(ctx, MARGIN, band.y, WIDTH - 2 * MARGIN, band.height, 20, '#fffcf7');
+    fillRounded(ctx, MARGIN, band.y, WIDTH - 2 * MARGIN, band.height, 20, color('sand-1'));
     drawUnitName(ctx, paint, band.unit, images.get(band.unit.logo), band.y + band.height / 2);
     paint.line(FIRST_COLUMN - 22, band.y + 23, FIRST_COLUMN - 22, band.y + band.height - 23);
     for (const row of band.rows) {

@@ -41,7 +41,17 @@ export async function loadImages(urls) {
   };
 }
 
-export const missingText = count => `有 ${count} 张图没加载出来，关掉后重新导出一次`;
+const rootStyle = getComputedStyle(document.documentElement);
+
+// 读取 css/colors.css 里的颜色，例如 color('sand-12')。
+export const color = name => rootStyle.getPropertyValue(`--${name}`).trim();
+
+// 没有 logo 的组合名用代表色，混入深色保证看得清。
+export function unitTextColor(unit) {
+  const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const dark = channels(color('sand-12'));
+  return `rgb(${channels(unit.color).map((value, i) => Math.round(value * 0.6 + dark[i] * 0.4))})`;
+}
 
 export function createCanvas(width, height, scale) {
   const canvas = document.createElement('canvas');
@@ -51,14 +61,25 @@ export function createCanvas(width, height, scale) {
   ctx.scale(canvas.width / width, canvas.height / height);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
-  ctx.fillStyle = '#f8f4eb';
+  ctx.fillStyle = color('gold-2');
   ctx.fillRect(0, 0, width, height);
   return { canvas, ctx };
 }
 
-export function fillRounded(ctx, x, y, width, height, radius, fill) {
+// iOS 16 以前没有 roundRect。
+export function roundedPath(ctx, x, y, width, height, radius) {
   ctx.beginPath();
-  ctx.roundRect(x, y, width, height, radius);
+  if (ctx.roundRect) return ctx.roundRect(x, y, width, height, radius);
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + width, y, x + width, y + height, radius);
+  ctx.arcTo(x + width, y + height, x, y + height, radius);
+  ctx.arcTo(x, y + height, x, y, radius);
+  ctx.arcTo(x, y, x + width, y, radius);
+  ctx.closePath();
+}
+
+export function fillRounded(ctx, x, y, width, height, radius, fill) {
+  roundedPath(ctx, x, y, width, height, radius);
   ctx.fillStyle = fill;
   ctx.fill();
 }
