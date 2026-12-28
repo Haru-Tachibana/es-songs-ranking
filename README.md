@@ -43,5 +43,3 @@ npm start
 游戏名称、logo、歌曲名称和封面的知识产权归各自权利人所有，请勿用于商业用途。完整声明在网站底部的「版权及使用声明」里。
 
 字体都是开源字体，来源和许可证见[字体说明](assets/fonts/README.md)。
-
-联系与反馈：maotouyingzhaozhao@gmail.com
