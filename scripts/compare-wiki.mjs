@@ -7,7 +7,6 @@ const SKIP_CATEGORIES = ['Solo Song', 'Cover Song', 'Ultimate 9 Song'].map(name 
 const SKIP_TYPES = /stage play only|limited beatmap|global only/i;
 // 网站已经有，但原名和 Wiki 写法不同的歌：Wiki 页面名 → 网站的歌曲 id。
 const SAME_SONG = {
-  'Yozora, Saritote Kasasagi wa (Song)': 's0103',
   'ONLY YOUR STARS! (10th Anniversary Mix) (Song)': 's0301',
 };
 

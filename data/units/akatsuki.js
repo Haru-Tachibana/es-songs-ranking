@@ -71,7 +71,7 @@ export default {
     {
       id: 's0103',
       title: '夜空鹊起',
-      original: '夜空、然りとて鵲は夜空',
+      original: '夜空、然りとて鵲は',
       date: '2025-02-03',
       kind: '通常',
       source: '萌娘百科曲目表',
