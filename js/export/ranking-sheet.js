@@ -1,6 +1,6 @@
 import { getSong, groups, others, pickLimit, withSubunits } from '../catalog.js';
 import { getPerson, getPicks } from '../store.js';
-import { color, createCanvas, fillRounded, loadImages, toJpeg } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, toJpeg, unitTextColor } from './canvas.js';
 
 export const RANKING_TITLE = '个人向es歌曲喜好表';
 const WIDTH = 1320;
@@ -38,7 +38,7 @@ function drawUnitName(ctx, unit, logo, cy) {
     return;
   }
   ctx.save();
-  ctx.fillStyle = color(`${unit.color}-11`);
+  ctx.fillStyle = unitTextColor(unit);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = unit.serifName ? '600 24px Georgia,"Times New Roman",serif' : '500 24px sans-serif';

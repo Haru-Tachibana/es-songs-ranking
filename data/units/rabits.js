@@ -1,7 +1,7 @@
 export default {
   id: 'rabits',
   name: 'Ra*bits',
-  color: 'sky',
+  color: '#68c0f4',
   logo: 'assets/logos/rabits.webp',
   pickLimit: 3,
   songs: [

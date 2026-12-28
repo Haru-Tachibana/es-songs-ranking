@@ -1,7 +1,7 @@
 export default {
   id: '2wink',
   name: '2wink',
-  color: 'teal',
+  color: '#ff3b9a',
   logo: 'assets/logos/2wink.webp',
   pickLimit: 3,
   songs: [

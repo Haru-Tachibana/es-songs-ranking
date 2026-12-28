@@ -1,7 +1,7 @@
 export default {
   id: 'joint',
   name: '联合共演',
-  color: 'crimson',
+  color: '#b77d85',
   pickLimit: 6,
   songs: [
     {

@@ -1,7 +1,7 @@
 export default {
   id: 'undead',
   name: 'UNDEAD',
-  color: 'purple',
+  color: '#64368f',
   logo: 'assets/logos/undead.webp',
   pickLimit: 3,
   songs: [

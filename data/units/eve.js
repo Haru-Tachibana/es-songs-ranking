@@ -1,7 +1,7 @@
 export default {
   id: 'eve',
   name: 'Eve',
-  color: 'yellow',
+  color: '#5caa7f',
   logo: 'assets/logos/eve.webp',
   pickLimit: 3,
   songs: [

@@ -1,7 +1,7 @@
 import { getSong, groups, others, withSubunits } from '../catalog.js';
 import { getReview, getReviewOrder } from '../store.js';
 import { splitText } from '../text.js';
-import { color, createCanvas, fillRounded, loadImages, toJpeg } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, toJpeg, unitTextColor } from './canvas.js';
 
 export const REVIEW_TITLE = '个人向es乐评';
 
@@ -136,11 +136,11 @@ function drawUnitName(ctx, { label }, unit, logo, cy) {
     ctx.drawImage(logo, middle - width / 2, cy - height / 2, width, height);
   } else if (unit.serifName) {
     ctx.font = '600 28px Georgia,"Times New Roman",serif';
-    ctx.fillStyle = color(`${unit.color}-11`);
+    ctx.fillStyle = unitTextColor(unit);
     ctx.textAlign = 'center';
     ctx.fillText(unit.name, middle, cy, 174);
   } else {
-    label(unit.name, middle, cy, 28, color(`${unit.color}-11`), { align: 'center', bold: true, max: 174 });
+    label(unit.name, middle, cy, 28, unitTextColor(unit), { align: 'center', bold: true, max: 174 });
   }
 }
 

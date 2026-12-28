@@ -15,7 +15,7 @@ export function unitTile(unit) {
   const units = withSubunits(unit);
   const picked = sum(units, u => getPicks(u).length);
   return `
-    <button type="button" class="tile" data-color="${unit.color}" data-action="unit" data-key="${unit.id}">
+    <button type="button" class="tile" style="--unit:${unit.color}" data-action="unit" data-key="${unit.id}">
       ${unitName(unit)}
       <span class="tile-meta">${historicalTag(unit)}<span class="count ${picked ? 'has-picks' : ''}">${picked} / ${sum(units, pickLimit)}</span></span>
     </button>`;

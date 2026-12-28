@@ -121,7 +121,8 @@ a {
   color: var(--sand-11);
 }
 
-.icon-button svg {
+.icon-button svg,
+.back-link svg {
   width: 16px;
   height: 16px;
   fill: none;

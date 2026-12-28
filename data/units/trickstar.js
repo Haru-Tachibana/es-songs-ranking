@@ -1,7 +1,7 @@
 export default {
   id: 'trickstar',
   name: 'Trickstar',
-  color: 'orange',
+  color: '#ff8b0d',
   logo: 'assets/logos/trickstar.webp',
   pickLimit: 3,
   songs: [

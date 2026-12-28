@@ -4,7 +4,7 @@ import eve from './eve.js';
 export default {
   id: 'eden',
   name: 'Eden',
-  color: 'violet',
+  color: '#5f5b5d',
   logo: 'assets/logos/eden.webp',
   pickLimit: 3,
   subunits: [adam, eve],

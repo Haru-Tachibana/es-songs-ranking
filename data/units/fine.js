@@ -1,7 +1,7 @@
 export default {
   id: 'fine',
   name: 'fine',
-  color: 'amber',
+  color: '#ffd7a0',
   logo: 'assets/logos/fine.webp',
   pickLimit: 3,
   songs: [

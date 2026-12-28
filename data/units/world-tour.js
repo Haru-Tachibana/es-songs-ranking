@@ -1,7 +1,7 @@
 export default {
   id: 'world-tour',
   name: '世界巡演',
-  color: 'cyan',
+  color: '#87aeb0',
   pickLimit: 3,
   songs: [
     {

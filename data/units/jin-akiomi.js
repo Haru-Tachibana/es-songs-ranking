@@ -1,7 +1,7 @@
 export default {
   id: 'jin-akiomi',
   name: 'Jin＆Akiomi',
-  color: 'violet',
+  color: '#47405e',
   logo: 'assets/logos/jin-akiomi.png',
   pickLimit: 3,
   hidePerformer: true,

@@ -1,7 +1,7 @@
 export default {
   id: 'double-face',
   name: 'Double Face',
-  color: 'slate',
+  color: '#2b4f54',
   logo: 'assets/logos/double-face.webp',
   pickLimit: 3,
   historical: true,

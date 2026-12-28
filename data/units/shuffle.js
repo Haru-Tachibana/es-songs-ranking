@@ -1,7 +1,7 @@
 export default {
   id: 'shuffle',
   name: '洗牌',
-  color: 'purple',
+  color: '#b79bc5',
   pickLimit: 6,
   songs: [
     {

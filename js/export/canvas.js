@@ -46,6 +46,13 @@ const rootStyle = getComputedStyle(document.documentElement);
 // 读取 css/colors.css 里的颜色，例如 color('sand-12')。
 export const color = name => rootStyle.getPropertyValue(`--${name}`).trim();
 
+// 没有 logo 的组合名用代表色，混入深色保证看得清。
+export function unitTextColor(unit) {
+  const channels = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+  const dark = channels(color('sand-12'));
+  return `rgb(${channels(unit.color).map((value, i) => Math.round(value * 0.6 + dark[i] * 0.4))})`;
+}
+
 export function createCanvas(width, height, scale) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.floor(width * scale);

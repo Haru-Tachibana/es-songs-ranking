@@ -1,4 +1,4 @@
-import { allUnits, getSong, getUnit, pickLimit } from './catalog.js';
+import { allUnits, getParent, getSong, getUnit, pickLimit } from './catalog.js';
 import { hideToast, toast } from './components/toast.js';
 import { $ } from './dom.js';
 import { openExport } from './export/dialog.js';
@@ -12,7 +12,6 @@ import { refreshUnitView, unitView } from './views/unit.js';
 
 const screen = $('screen');
 const page = { parent: null, unit: null }; // 都为 null 时是首页
-let homeScroll = 0;
 
 function renderSummary() {
   const picked = allUnits.reduce((total, unit) => total + getPicks(unit).length, 0);
@@ -37,20 +36,28 @@ function refresh() {
 }
 
 function openUnit(unit) {
-  homeScroll = window.scrollY;
-  Object.assign(page, { parent: unit, unit });
+  Object.assign(page, { parent: getParent(unit), unit });
   render();
   window.scrollTo(0, 0);
 }
 
-function goHome(scroll = 0) {
+function goHome() {
   Object.assign(page, { parent: null, unit: null });
   render();
-  window.scrollTo(0, scroll);
+  window.scrollTo(0, 0);
+}
+
+// 从组合页返回时，停在刚才那个组合的位置。
+function backToList() {
+  const { id } = page.parent;
+  goHome();
+  const tile = screen.querySelector(`[data-key="${id}"]`);
+  tile.scrollIntoView({ block: 'center' });
+  tile.focus({ preventScroll: true });
 }
 
 const actions = {
-  back: () => goHome(homeScroll),
+  home: backToList,
   unit: id => openUnit(getUnit(id)),
   tab: id => {
     page.unit = getUnit(id);
@@ -86,7 +93,7 @@ screen.addEventListener(
   true,
 );
 
-$('homeButton').onclick = () => goHome();
+$('homeButton').onclick = goHome;
 $('nameButton').onclick = () => openNameDialog(renderSummary);
 $('exportButton').onclick = () => openExport(renderSummary);
 $('legalButton').onclick = openLegal;

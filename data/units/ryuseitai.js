@@ -1,7 +1,7 @@
 export default {
   id: 'ryuseitai',
   name: '流星队',
-  color: 'tomato',
+  color: '#24004d',
   logo: 'assets/logos/ryuseitai.webp',
   pickLimit: 3,
   songs: [

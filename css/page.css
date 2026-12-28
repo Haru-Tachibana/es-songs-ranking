@@ -70,9 +70,9 @@ main {
   justify-content: space-between;
   height: 120px;
   padding: 16px 12px 12px;
-  border: 0.5px solid var(--tone-6);
+  border: 0.5px solid color-mix(in srgb, var(--unit) 40%, var(--sand-1));
   border-radius: 12px;
-  background: var(--tone-3);
+  background: color-mix(in srgb, var(--unit) 12%, var(--sand-1));
 }
 
 .tile .logo,
@@ -88,7 +88,7 @@ main {
 .unit-name {
   display: grid;
   place-items: center;
-  color: var(--tone-11);
+  color: color-mix(in srgb, var(--unit) 60%, var(--sand-12));
   font-size: var(--text-title);
   font-weight: 600;
   line-height: 1.2;
@@ -143,13 +143,29 @@ main {
   align-items: center;
   height: 96px;
   padding: 0 4px;
-  border: 0.5px solid var(--tone-6);
+  border: 0.5px solid color-mix(in srgb, var(--unit) 40%, var(--sand-1));
   border-radius: 12px;
-  background: var(--tone-3);
+  background: color-mix(in srgb, var(--unit) 12%, var(--sand-1));
 }
 
-.hero .icon-button:hover {
-  background: var(--tone-4);
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  color: var(--sand-11);
+}
+
+.hero .icon-button:not(:disabled):hover {
+  background: color-mix(in srgb, var(--unit) 16%, var(--sand-1));
+}
+
+.next-unit {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .hero-name {
@@ -201,8 +217,12 @@ main {
 }
 
 .song.picked {
-  border-color: var(--tone-7);
-  background: var(--tone-4);
+  border-color: color-mix(in srgb, var(--unit) 50%, var(--sand-1));
+  background: color-mix(in srgb, var(--unit) 16%, var(--sand-1));
+}
+
+.song.picked small {
+  color: var(--sand-12);
 }
 
 .pick {
@@ -340,7 +360,7 @@ footer {
 
 @media (hover: hover) {
   .tile:hover {
-    background: var(--tone-4);
+    background: color-mix(in srgb, var(--unit) 20%, var(--sand-1));
   }
 
   .song:not(.picked):hover {
