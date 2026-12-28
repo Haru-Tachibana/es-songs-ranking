@@ -5,6 +5,7 @@ import { openExport } from './export/dialog.js';
 import { clearWithUndo, openClearRanking } from './features/clear.js';
 import { openLegal } from './features/legal.js';
 import { openNameDialog } from './features/name.js';
+import { openReorder } from './features/reorder.js';
 import { openReview } from './features/review.js';
 import { getPerson, getPicks, togglePick } from './store.js';
 import { homeView } from './views/home.js';
@@ -69,6 +70,7 @@ const actions = {
     refresh();
   },
   review: id => openReview(id, refresh),
+  reorder: id => openReorder(getUnit(id), refresh),
   'clear-unit': id => clearWithUndo([getUnit(id)], refresh),
   'clear-ranking': () => openClearRanking(refresh),
 };

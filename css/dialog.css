@@ -102,6 +102,63 @@ dialog input[type='checkbox'] {
   resize: none;
 }
 
+/* 调整名次 */
+.reorder {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reorder-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px;
+  border: 0.5px solid color-mix(in srgb, var(--unit) 50%, var(--sand-1));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--unit) 16%, var(--sand-1));
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.reorder-row small {
+  color: var(--sand-12);
+}
+
+.reorder-row .icon-button + .icon-button {
+  margin-left: -12px;
+}
+
+.reorder-row.dragging {
+  position: relative;
+  z-index: 1;
+  background: color-mix(in srgb, var(--unit) 28%, var(--sand-1));
+  cursor: grabbing;
+}
+
+/* 上下左右都伸到行的边缘，手指更容易按到。 */
+.drag-handle {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 36px;
+  margin: -6px -12px -6px -6px;
+  color: var(--sand-11);
+  touch-action: none;
+}
+
+.drag-handle svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
 /* 导出 */
 .export-dialog {
   width: min(640px, calc(100% - 32px));

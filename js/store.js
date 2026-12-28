@@ -103,6 +103,11 @@ export function togglePick(songId) {
   return true;
 }
 
+export function setPicks(unit, ids) {
+  ranks[unit.id] = ids;
+  write('ranks', ranks);
+}
+
 // 返回清掉的内容，可以交给 restorePicks 恢复。
 export function clearPicks(units) {
   const cleared = Object.fromEntries(units.map(unit => [unit.id, getPicks(unit)]));

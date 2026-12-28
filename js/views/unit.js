@@ -35,6 +35,7 @@ export function unitView(parent, unit) {
   <div class="list-header">
     <span id="pickCount"></span>
     <span class="muted">共 ${unit.songs.length} 首</span>
+    <button type="button" class="text-button" id="reorderUnit" data-action="reorder" data-key="${unit.id}" aria-haspopup="dialog">调整名次</button>
     <button type="button" class="text-button" id="clearUnit" data-action="clear-unit" data-key="${unit.id}">清空本组</button>
   </div>
   <div class="songs" style="--unit:${unit.color}">${getSongs(unit).map(songRow).join('')}</div>
@@ -44,6 +45,7 @@ export function unitView(parent, unit) {
 export function refreshUnitView(screen, unit) {
   screen.querySelectorAll('.song').forEach(refreshSongRow);
   screen.querySelector('#pickCount').textContent = `已选 ${pickCount(unit)}`;
+  screen.querySelector('#reorderUnit').hidden = getPicks(unit).length < 2;
   screen.querySelector('#clearUnit').hidden = !getPicks(unit).length;
   screen.querySelectorAll('.segments button').forEach(button => {
     button.querySelector('.count').textContent = pickCount(getUnit(button.dataset.key));
