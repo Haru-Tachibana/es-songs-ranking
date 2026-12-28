@@ -89,16 +89,11 @@ export async function drawRanking(showEmpty) {
 
   const units = sections.flatMap(section => section.units);
   const songs = units.flatMap(getPicks).map(getSong);
-  const text = [
-    RANKING_TITLE,
-    `填表人：${getPerson()}事务所TOP 0123456789—…♫`,
-    ...sections.map(section => section.group.name),
-    ...units.map(unit => unit.name),
-    ...songs.map(song => song.title),
-  ].join('');
+  const titleText = [RANKING_TITLE, '事务所', ...sections.map(section => section.group.name), ...units.map(unit => unit.name)];
+  const bodyText = [`填表人：${getPerson()}TOP 0123456789—…♫`, ...songs.map(song => song.title)];
   const [{ images, missing }] = await Promise.all([
     loadImages([...songs.map(song => song.cover), ...units.map(unit => unit.logo)]),
-    loadFonts(text),
+    loadFonts(titleText.join(''), bodyText.join('')),
   ]);
 
   const hasAgencies = sections.some(({ group }) => group !== others);

@@ -16,11 +16,14 @@ export const bodyFont = (size, weight = 400) => `${weight} ${size}px ${family('b
 export const titleFont = size => `400 ${size}px ${family('title')}`;
 
 // 画布不会等字体，画之前要先把用到的字下载好。下载失败或太慢时用系统字体画。
-export async function loadFonts(text) {
+export async function loadFonts(titleText, bodyText) {
   const load = async () => {
     await extraReady;
-    const fonts = [bodyFont(20), bodyFont(20, 700), titleFont(20)];
-    await Promise.allSettled(fonts.map(font => document.fonts.load(font, text)));
+    await Promise.allSettled([
+      document.fonts.load(titleFont(20), titleText),
+      document.fonts.load(bodyFont(20), bodyText),
+      document.fonts.load(bodyFont(20, 700), bodyText),
+    ]);
   };
   await Promise.race([load(), new Promise(resolve => setTimeout(resolve, TIMEOUT))]);
 }

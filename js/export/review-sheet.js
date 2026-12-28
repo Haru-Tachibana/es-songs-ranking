@@ -175,12 +175,9 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
 
 export async function drawReviewPage(rows, author) {
   // 换行位置按字宽计算，要等字体下载好才能量。
-  const text = rows.flatMap(({ group, unit, entries }) => [
-    group.name,
-    unit.name,
-    ...entries.flatMap(({ song, review }) => [song.title, review]),
-  ]);
-  await loadFonts(`${REVIEW_TITLE}填表人：${author}事务所♫乐${text.join('')}`);
+  const titleText = rows.flatMap(({ group, unit }) => [group.name, unit.name]);
+  const bodyText = rows.flatMap(({ entries }) => entries.flatMap(({ song, review }) => [song.title, review]));
+  await loadFonts(`${REVIEW_TITLE}事务所${titleText.join('')}`, `填表人：${author}♫乐${bodyText.join('')}`);
   const { sections, bands, height } = measure(rows);
   const { images, missing } = await loadImages([
     ...bands.map(band => band.unit.logo),
