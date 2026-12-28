@@ -18,7 +18,6 @@ function renderSummary() {
   const possible = allUnits.reduce((total, unit) => total + pickLimit(unit), 0);
   $('progressText').textContent = `已选 ${picked} 首`;
   $('bar').style.width = `${(picked / possible) * 100}%`;
-  $('subtitle').textContent = `${getPerson()}严选各组合活动单曲TOP`;
   $('nameButton').textContent = getPerson() || '填写昵称';
 }
 

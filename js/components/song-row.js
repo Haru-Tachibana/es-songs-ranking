@@ -14,7 +14,7 @@ export function songRow(song) {
     <div class="song" data-id="${song.id}">
       <button type="button" class="pick" data-action="pick" data-key="${song.id}">
         <img class="cover" src="${escapeHtml(song.cover)}" alt="" width="48" height="48" loading="lazy">
-        <span class="song-text"><strong>${escapeHtml(song.title)}</strong><small>${escapeHtml(song.original)}</small>${performer}</span>
+        <span class="song-text"><strong>${escapeHtml(song.title)}</strong><small lang="ja">${escapeHtml(song.original)}</small>${performer}</span>
         <span class="rank"></span>
       </button>
       <button type="button" class="icon-button review-button" data-action="review" data-key="${song.id}" aria-haspopup="dialog">${reviewIcon}</button>

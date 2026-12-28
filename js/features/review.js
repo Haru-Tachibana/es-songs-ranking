@@ -40,7 +40,7 @@ export function openReview(songId, onClosed) {
     content: `
       <div class="review-song">
         <img class="cover" src="${escapeHtml(song.cover)}" alt="" width="48" height="48">
-        <span class="song-text"><strong>${escapeHtml(song.title)}</strong><small>${escapeHtml(song.original)}</small></span>
+        <span class="song-text"><strong>${escapeHtml(song.title)}</strong><small lang="ja">${escapeHtml(song.original)}</small></span>
       </div>
       <textarea aria-label="评语" aria-describedby="reviewCount" placeholder="amazing...!在这里畅所欲言吧~" autofocus></textarea>
       <div class="dialog-actions">
