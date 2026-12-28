@@ -149,5 +149,12 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/knights/s0216.webp',
     },
+    {
+      id: 's0317',
+      title: null,
+      original: 'Checkmate Knights',
+      date: '2015-10-28',
+      cover: 'assets/covers/knights/s0317.webp',
+    },
   ],
 };

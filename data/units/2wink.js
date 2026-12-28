@@ -149,5 +149,19 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/2wink/s0206.webp',
     },
+    {
+      id: 's0313',
+      title: null,
+      original: 'WONDER WONDER TOY LAND',
+      date: '2017-10-04',
+      cover: 'assets/covers/2wink/s0313.webp',
+    },
+    {
+      id: 's0314',
+      title: null,
+      original: '2wink Introduction',
+      date: '2019-02-27',
+      cover: 'assets/covers/2wink/s0314.webp',
+    },
   ],
 };

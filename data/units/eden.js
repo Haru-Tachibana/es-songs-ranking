@@ -117,5 +117,12 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/eden/s0203.webp',
     },
+    {
+      id: 's0312',
+      title: null,
+      original: 'The Bible of The "Eden"',
+      date: '2025-11-24',
+      cover: 'assets/covers/eden/s0312.webp',
+    },
   ],
 };

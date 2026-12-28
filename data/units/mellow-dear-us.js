@@ -32,5 +32,26 @@ export default {
       source: '萌娘百科曲目表',
       cover: 'assets/covers/mellow-dear-us/s0171.webp',
     },
+    {
+      id: 's0322',
+      title: null,
+      original: 'Aquarium',
+      date: '2026-04-22',
+      cover: 'assets/covers/mellow-dear-us/s0322.webp',
+    },
+    {
+      id: 's0323',
+      title: null,
+      original: 'Femme fatale',
+      date: '2026-04-22',
+      cover: 'assets/covers/mellow-dear-us/s0322.webp',
+    },
+    {
+      id: 's0324',
+      title: null,
+      original: 'I wanna show the gritty glitter',
+      date: '2026-04-22',
+      cover: 'assets/covers/mellow-dear-us/s0322.webp',
+    },
   ],
 };

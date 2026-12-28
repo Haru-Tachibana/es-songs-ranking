@@ -140,5 +140,12 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/undead/s0210.webp',
     },
+    {
+      id: 's0315',
+      title: null,
+      original: 'Break the Prison',
+      date: '2017-10-04',
+      cover: 'assets/covers/undead/s0315.webp',
+    },
   ],
 };

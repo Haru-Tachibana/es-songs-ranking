@@ -1,11 +1,12 @@
 import { getSong } from '../catalog.js';
 import { escapeHtml } from '../dom.js';
 import { getPicks, hasReview } from '../store.js';
+import { songNames } from './song-name.js';
 
 const reviewIcon =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.7C18.75 1.7 23 5.35 23 10.95C23 16.3 18.46 19.86 12.15 19.86Q11.04 19.86 10.1 19.68Q7.56 21.92 4.57 22.05Q3.75 22.08 4.19 21.31Q5.05 19.98 5.1 18.15C2.5 16.54 1 14.19 1 10.95C1 5.47 5.25 1.7 12 1.7Z"/><g><circle cx="7.6" cy="11" r="1.12"/><circle cx="12" cy="11" r="1.12"/><circle cx="16.4" cy="11" r="1.12"/></g></svg>';
 
-const reviewLabel = song => `${hasReview(song.id) ? '编辑' : '添加'}评语：${song.title}`;
+const reviewLabel = song => `${hasReview(song.id) ? '编辑' : '添加'}评语：${song.name}`;
 
 export function songRow(song) {
   const performer =
@@ -14,7 +15,7 @@ export function songRow(song) {
     <div class="song" data-id="${song.id}">
       <button type="button" class="pick" data-action="pick" data-key="${song.id}">
         <img class="cover" src="${escapeHtml(song.cover)}" alt="" width="48" height="48" loading="lazy">
-        <span class="song-text"><strong>${escapeHtml(song.title)}</strong><small lang="ja">${escapeHtml(song.original)}</small>${performer}</span>
+        <span class="song-text">${songNames(song)}${performer}</span>
         <span class="rank"></span>
       </button>
       <button type="button" class="icon-button review-button" data-action="review" data-key="${song.id}" aria-haspopup="dialog">${reviewIcon}</button>

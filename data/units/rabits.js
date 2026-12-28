@@ -140,5 +140,12 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/rabits/s0212.webp',
     },
+    {
+      id: 's0316',
+      title: null,
+      original: "Hoppin' Season♪",
+      date: '2016-11-23',
+      cover: 'assets/covers/rabits/s0316.webp',
+    },
   ],
 };

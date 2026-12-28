@@ -50,5 +50,12 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/special-for-princess/s0221.webp',
     },
+    {
+      id: 's0321',
+      title: null,
+      original: 'パンダちっくコミュニケイション♥',
+      date: '2025-11-19',
+      cover: 'assets/covers/special-for-princess/s0321.webp',
+    },
   ],
 };

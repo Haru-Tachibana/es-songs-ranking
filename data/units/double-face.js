@@ -50,5 +50,19 @@ export default {
       source: '国服官方公告/视频',
       cover: 'assets/covers/double-face/s0168.webp',
     },
+    {
+      id: 's0319',
+      title: null,
+      original: 'Secret of Metropolis',
+      date: '2020-10-28',
+      cover: 'assets/covers/double-face/s0319.webp',
+    },
+    {
+      id: 's0320',
+      title: null,
+      original: 'Sleeper Mystery Train',
+      date: '2022-05-25',
+      cover: 'assets/covers/double-face/s0320.webp',
+    },
   ],
 };

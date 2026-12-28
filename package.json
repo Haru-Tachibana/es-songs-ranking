@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "start": "npx --yes serve@14 -l 8080 .",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "compare": "node scripts/compare-wiki.mjs"
   }
 }

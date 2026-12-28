@@ -1,5 +1,6 @@
 import { getSong } from '../catalog.js';
 import { openDialog } from '../components/dialog.js';
+import { songNames } from '../components/song-name.js';
 import { escapeHtml } from '../dom.js';
 import { commitReviewOrder, getReview, setReview } from '../store.js';
 import { splitText } from '../text.js';
@@ -40,7 +41,7 @@ export function openReview(songId, onClosed) {
     content: `
       <div class="review-song">
         <img class="cover" src="${escapeHtml(song.cover)}" alt="" width="48" height="48">
-        <span class="song-text"><strong>${escapeHtml(song.title)}</strong><small lang="ja">${escapeHtml(song.original)}</small></span>
+        <span class="song-text">${songNames(song)}</span>
       </div>
       <textarea aria-label="评语" aria-describedby="reviewCount" placeholder="amazing...!在这里畅所欲言吧~" autofocus></textarea>
       <div class="dialog-actions">

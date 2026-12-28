@@ -24,7 +24,8 @@ function fillTitle(ctx, title, x, y, max) {
     if (line && ctx.measureText(line + char).width > max) lines.push(char);
     else lines[lines.length - 1] = line + char;
   }
-  if (lines.length === 1) return ctx.fillText(title, x, y + 13);
+  // 只超出一点时仍写成一行，免得最后一个标点单独换行。
+  if (lines.length === 1 || ctx.measureText(title).width <= max + 8) return ctx.fillText(title, x, y + 13);
   ctx.fillText(lines[0], x, y);
   fillEllipsis(ctx, lines.slice(1).join(''), x, y + 27, max);
 }
@@ -74,7 +75,7 @@ function drawSlot(ctx, index, song, cover, x, y) {
     ctx.fillText('♫', x + 15, y + 64);
   }
   ctx.fillStyle = color('sand-12');
-  fillTitle(ctx, song.title, x + 65, y + 49, 243);
+  fillTitle(ctx, song.name, x + 65, y + 49, 243);
 }
 
 // showEmpty 为 true 时，没选歌的组合和空名次也画出来。没有内容时返回 null。
@@ -89,7 +90,7 @@ export async function drawRanking(showEmpty) {
   const units = sections.flatMap(section => section.units);
   const songs = units.flatMap(getPicks).map(getSong);
   const titleText = [RANKING_TITLE, '事务所', ...sections.map(section => section.group.name), ...units.map(unit => unit.name)];
-  const bodyText = [`填表人：${getPerson()}TOP 0123456789—…♫`, ...songs.map(song => song.title)];
+  const bodyText = [`填表人：${getPerson()}TOP 0123456789—…♫`, ...songs.map(song => song.name)];
   const [{ images, missing }] = await Promise.all([
     loadImages([...songs.map(song => song.cover), ...units.map(unit => unit.logo)]),
     loadFonts(titleText.join(''), bodyText.join('')),
