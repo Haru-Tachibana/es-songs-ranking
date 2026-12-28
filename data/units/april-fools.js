@@ -1,7 +1,7 @@
 export default {
   id: 'april-fools',
   name: '愚人节',
-  color: '#d0a064',
+  color: 'orange',
   pickLimit: 3,
   songs: [
     {

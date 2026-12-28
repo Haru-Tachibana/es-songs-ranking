@@ -1,7 +1,7 @@
 export default {
   id: 'switch',
   name: 'Switch',
-  color: '#b0bf86',
+  color: 'grass',
   logo: 'assets/logos/switch.webp',
   pickLimit: 3,
   songs: [

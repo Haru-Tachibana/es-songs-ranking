@@ -1,7 +1,7 @@
 export default {
   id: 'alkaloid',
   name: 'ALKALOID',
-  color: '#80aea6',
+  color: 'jade',
   logo: 'assets/logos/alkaloid.webp',
   pickLimit: 3,
   songs: [

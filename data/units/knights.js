@@ -1,7 +1,7 @@
 export default {
   id: 'knights',
   name: 'Knights',
-  color: '#9ca9c6',
+  color: 'indigo',
   logo: 'assets/logos/knights.webp',
   pickLimit: 3,
   songs: [

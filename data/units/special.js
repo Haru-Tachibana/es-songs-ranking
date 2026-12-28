@@ -1,7 +1,7 @@
 export default {
   id: 'special',
   name: 'Special',
-  color: '#758db6',
+  color: 'blue',
   pickLimit: 6,
   serifName: true,
   songs: [

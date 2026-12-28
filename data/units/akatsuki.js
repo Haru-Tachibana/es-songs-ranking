@@ -1,7 +1,7 @@
 export default {
   id: 'akatsuki',
   name: '红月',
-  color: '#c18d8a',
+  color: 'red',
   logo: 'assets/logos/akatsuki.webp',
   pickLimit: 6,
   songs: [

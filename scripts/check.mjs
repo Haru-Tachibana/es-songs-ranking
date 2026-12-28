@@ -1,5 +1,5 @@
 // 检查 data/ 里的歌曲和组合有没有写错。用法：npm run check
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -36,6 +36,7 @@ function isDate(text) {
 
 for (const agency of agencies) checkImage(agency.logo, agency.name);
 
+const colors = [...readFileSync(inRoot('css/colors.css'), 'utf8').matchAll(/\[data-color='(\w+)'\]/g)].map(match => match[1]);
 const units = [...agencies, others].flatMap(group => group.units).flatMap(unit => [unit, ...(unit.subunits ?? [])]);
 const unitIds = new Set();
 const songIds = new Map();
@@ -45,7 +46,7 @@ for (const unit of units) {
   if (unitIds.has(unit.id)) errors.push(`${unit.name}：组合 id「${unit.id}」重复了`);
   unitIds.add(unit.id);
   if (!unit.name) errors.push(`${unit.id}：没有填 name`);
-  if (!/^#[0-9a-f]{6}$/i.test(unit.color ?? '')) errors.push(`${unit.name}：color 要写成 #a1b2c3 这样`);
+  if (!colors.includes(unit.color)) errors.push(`${unit.name}：color 要从这些里面选：${colors.join('、')}`);
   if (!(Number.isInteger(unit.pickLimit) && unit.pickLimit > 0)) errors.push(`${unit.name}：pickLimit 要填大于 0 的整数`);
   if (unit.logo) checkImage(unit.logo, `${unit.name} 的 logo`);
 

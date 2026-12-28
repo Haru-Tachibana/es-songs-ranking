@@ -1,7 +1,7 @@
 export default {
   id: 'valkyrie',
   name: 'Valkyrie',
-  color: '#b185a1',
+  color: 'plum',
   logo: 'assets/logos/valkyrie.webp',
   pickLimit: 3,
   songs: [

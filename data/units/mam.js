@@ -1,7 +1,7 @@
 export default {
   id: 'mam',
   name: 'MaM',
-  color: '#b0a18b',
+  color: 'brown',
   logo: 'assets/logos/mam.webp',
   pickLimit: 3,
   songs: [

@@ -1,7 +1,7 @@
 export default {
   id: 'adam',
   name: 'Adam',
-  color: '#8c86ab',
+  color: 'iris',
   logo: 'assets/logos/adam.webp',
   pickLimit: 3,
   songs: [
