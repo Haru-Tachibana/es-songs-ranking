@@ -13,6 +13,12 @@
 
 昵称、排名和评语只存在自己的浏览器里，不会上传。换浏览器、换设备或清除浏览器数据后就看不到了。
 
+## 项目创作者
+
+🦉爪々 [ShibuyaRan](https://github.com/ShibuyaRan) — 原版设计与开发、策划及素材数据整理
+
+Ruka [Haru-Tachibana](https://github.com/Haru-Tachibana) — 架构重组、界面设计与优化、功能开发及性能优化
+
 ## 更新歌曲
 
 加歌、加组合的步骤见[更新歌曲和组合](docs/更新歌曲.md)。
