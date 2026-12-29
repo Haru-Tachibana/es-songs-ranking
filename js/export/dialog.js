@@ -1,12 +1,13 @@
 import { openDialog } from '../components/dialog.js';
-import { download } from '../dom.js';
+import { download, escapeHtml } from '../dom.js';
 import { nameInput, watchName } from '../features/name.js';
 import { getPerson, setPerson } from '../store.js';
 import { RANKING_TITLE, drawRanking } from './ranking-sheet.js';
-import { REVIEW_TITLE, drawReviewPage, reviewPages } from './review-sheet.js';
+import { REVIEW_TITLE, drawReviewPage, reviewPages, reviewedUnits } from './review-sheet.js';
 
 const REDRAW_DELAY = 300;
 let lastType = 'ranking';
+const hiddenUnits = new Set(); // 不放进乐评表的组合 id，刷新页面后恢复全选
 
 // iOS 长按保存需要 data URL，blob URL 存不了。
 const toDataUrl = blob =>
@@ -17,8 +18,12 @@ const toDataUrl = blob =>
     reader.readAsDataURL(blob);
   });
 
+const unitOption = (value, label) =>
+  `<label class="option"><input type="checkbox" value="${value}"><span>${escapeHtml(label)}</span></label>`;
+
 export function openExport(onNameChange) {
-  const pages = reviewPages();
+  const units = reviewedUnits();
+  let pages = reviewPages(hiddenUnits);
   const cache = new Map();
   let type = lastType;
   let page = 0;
@@ -49,6 +54,11 @@ export function openExport(onNameChange) {
         <button type="button" class="icon-button" id="next" aria-label="下一张"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
       </div>
       <label class="field"><span>昵称</span>${nameInput('')}</label>
+      <details class="unit-filter" id="unitFilter">
+        <summary><span>组合</span><span class="muted"><span id="unitCount"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span></summary>
+        ${units.map(unit => unitOption(unit.id, unit.name)).join('')}
+        ${unitOption('all', '全选')}
+      </details>
       <label class="field" id="emptyField"><span>显示空位</span><input type="checkbox" role="switch"></label>
       <div class="dialog-actions">
         <span class="muted touch-only">长按图片也能保存</span>
@@ -68,6 +78,11 @@ export function openExport(onNameChange) {
     return pages.length ? drawReviewPage(pages[page], getPerson()) : null;
   }
 
+  function emptyMessage() {
+    if (type === 'ranking') return '还没有选歌';
+    return units.length ? '还没有选组合' : '还没有点评哦～';
+  }
+
   function show(message, result = null) {
     shown = result;
     status.textContent = message;
@@ -81,17 +96,17 @@ export function openExport(onNameChange) {
   async function render() {
     clearTimeout(timer);
     const request = ++latest;
-    const key = JSON.stringify([type, page, showEmpty.checked, getPerson()]);
+    const key = JSON.stringify([type, page, showEmpty.checked, getPerson(), [...hiddenUnits].sort()]);
     view.toggleAttribute('data-busy', !cache.has(key));
     if (cache.has(key)) return show('', cache.get(key));
     // 有旧图时先留着，避免预览区闪烁。
-    if (!shown) show('正在生成…');
+    if (!shown) show('正在生成……');
     $('#save').disabled = true;
     try {
       const drawn = await draw();
       const result = drawn && { ...drawn, url: await toDataUrl(drawn.blob) };
       if (request !== latest) return;
-      if (!result) show(type === 'ranking' ? '还没有选歌' : '还没有点评哦～');
+      if (!result) show(emptyMessage());
       else if (result.missing) {
         show(`有 ${result.missing} 张图没加载出来`, result);
         $('#retry').hidden = false;
@@ -112,6 +127,7 @@ export function openExport(onNameChange) {
       button.setAttribute('aria-pressed', String(button.dataset.type === type));
     });
     $('#emptyField').hidden = type !== 'ranking';
+    $('#unitFilter').hidden = type !== 'review' || units.length < 2;
     $('.pager').hidden = type !== 'review' || pages.length < 2;
     $('#pageNumber').textContent = `${page + 1} / ${pages.length}`;
     $('#previous').disabled = page === 0;
@@ -134,6 +150,27 @@ export function openExport(onNameChange) {
     update();
   };
   showEmpty.onchange = render;
+
+  const boxes = [...dialog.querySelectorAll('.unit-filter input')];
+  const allBox = boxes.pop();
+  function updateFilter() {
+    const count = units.filter(unit => !hiddenUnits.has(unit.id)).length;
+    boxes.forEach(box => (box.checked = !hiddenUnits.has(box.value)));
+    allBox.checked = count === units.length;
+    allBox.indeterminate = count > 0 && count < units.length;
+    $('#unitCount').textContent = allBox.checked ? '全部' : `已选 ${count} / ${units.length}`;
+  }
+  $('#unitFilter').onchange = ({ target }) => {
+    for (const box of target === allBox ? boxes : [target]) {
+      if (target.checked) hiddenUnits.delete(box.value);
+      else hiddenUnits.add(box.value);
+    }
+    pages = reviewPages(hiddenUnits);
+    page = Math.max(0, Math.min(page, pages.length - 1));
+    updateFilter();
+    update();
+  };
+  updateFilter();
   watchName($('[name=nickname]'), name => {
     if (name === getPerson()) return;
     setPerson(name);

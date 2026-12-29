@@ -81,6 +81,8 @@ export const clampName = name => Array.from(name).slice(0, NAME_LIMIT).join('');
 const savedPerson = load('person');
 let person = typeof savedPerson === 'string' ? clampName(savedPerson) : '';
 export const getPerson = () => person;
+// 从没填过也没跳过昵称。
+export const isNewVisitor = () => typeof savedPerson !== 'string';
 export function setPerson(name) {
   person = clampName(name);
   write('person', person);

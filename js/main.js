@@ -5,10 +5,10 @@ import { $ } from './dom.js';
 import { openExport } from './export/dialog.js';
 import { clearWithUndo, openClearRanking } from './features/clear.js';
 import { openLegal } from './features/legal.js';
-import { openNameDialog } from './features/name.js';
+import { openNameDialog, welcome } from './features/name.js';
 import { openReorder } from './features/reorder.js';
 import { openReview } from './features/review.js';
-import { getPerson, getPicks, isSaved, togglePick } from './store.js';
+import { getPerson, getPicks, isNewVisitor, isSaved, togglePick } from './store.js';
 import { homeView } from './views/home.js';
 import { refreshUnitView, unitView } from './views/unit.js';
 
@@ -139,3 +139,4 @@ $('legalButton').onclick = openLegal;
 
 show(unitFromUrl());
 restoreScroll();
+if (isNewVisitor()) welcome(renderSummary);

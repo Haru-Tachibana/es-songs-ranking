@@ -1,8 +1,7 @@
-import { getSong, groups, others, withSubunits } from '../catalog.js';
+import { allUnits, getSong, groups, others, withSubunits } from '../catalog.js';
 import { bodyFont, loadFonts, titleFont } from '../fonts.js';
 import { getReview, getReviewOrder } from '../store.js';
-import { splitText } from '../text.js';
-import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor, wrap } from './canvas.js';
 
 export const REVIEW_TITLE = '个人向es乐评';
 
@@ -17,6 +16,8 @@ const TEXT_OFFSET = 119;
 const TEXT_WIDTH = 357;
 const LINE = 30;
 const TITLE_LINE = 33;
+const TITLE_GAP = 6; // 歌名和评语之间
+const PADDING = 28;
 
 const DARK = color('sand-12');
 const SOFT = color('sand-11');
@@ -29,9 +30,17 @@ function chunk(list, size) {
   return chunks;
 }
 
-// 每行最多三首同组合的歌，每页四行。
-export function reviewPages() {
-  const songs = getReviewOrder().map(getSong).filter(Boolean);
+const reviewedSongs = () => getReviewOrder().map(getSong).filter(Boolean);
+
+// 写过评语的组合，顺序和页面上一样。
+export function reviewedUnits() {
+  const units = new Set(reviewedSongs().map(song => song.unit));
+  return allUnits.filter(unit => units.has(unit));
+}
+
+// 每行最多三首同组合的歌，每页四行。hidden 里的组合不放进去。
+export function reviewPages(hidden) {
+  const songs = reviewedSongs().filter(song => !hidden.has(song.unit.id));
   const rows = groups.flatMap(group =>
     group.units.flatMap(withSubunits).flatMap(unit =>
       chunk(songs.filter(song => song.unit === unit), COLUMNS).map(entries => ({
@@ -44,26 +53,8 @@ export function reviewPages() {
   return chunk(rows, ROWS_PER_PAGE);
 }
 
-// 换行时避免标点落在行首、前引号落在行尾。
-function wrap(ctx, text, width) {
-  const notAtStart = /^[，。！？、；：）》」】”’…,.!?;:）)]/u;
-  const notAtEnd = /^[（《「【“‘(]/u;
-  const lines = [];
-  for (const paragraph of text.split(/\r\n?|\n/)) {
-    const chars = splitText(paragraph);
-    if (!chars.length) lines.push('');
-    for (let start = 0; start < chars.length; ) {
-      let end = start + 1;
-      while (end < chars.length && ctx.measureText(chars.slice(start, end + 1).join('')).width <= width) end++;
-      if (end < chars.length) {
-        while (end > start + 1 && (notAtStart.test(chars[end]) || notAtEnd.test(chars[end - 1]))) end--;
-      }
-      lines.push(chars.slice(start, end).join(''));
-      start = end;
-    }
-  }
-  return lines;
-}
+// 连着的空行只留一行，免得把图拉得很长。
+const tidy = review => review.trim().replace(/\n\s*\n/g, '\n\n');
 
 function measure(rows) {
   const ctx = document.createElement('canvas').getContext('2d');
@@ -81,12 +72,11 @@ function measure(rows) {
       ctx.font = songFont(25);
       const title = wrap(ctx, song.name, TEXT_WIDTH);
       ctx.font = bodyFont(20);
-      return { song, title, body: wrap(ctx, review, TEXT_WIDTH) };
+      const body = wrap(ctx, tidy(review), TEXT_WIDTH);
+      return { song, title, body, height: TITLE_LINE * title.length + TITLE_GAP + LINE * body.length };
     });
-    const titleHeight = TITLE_LINE * Math.max(...items.map(item => item.title.length));
-    const bodyHeight = LINE * Math.max(6, ...items.map(item => item.body.length));
-    const height = titleHeight + bodyHeight + 44;
-    band.rows.push({ y, height, titleHeight, bodyHeight, items });
+    const height = Math.max(COVER, ...items.map(item => item.height)) + 2 * PADDING;
+    band.rows.push({ y, height, items });
     y += height;
     band.height = y - band.y;
     if (rows[index + 1]?.unit !== unit) y += 14;
@@ -143,10 +133,11 @@ function drawUnitName(ctx, { label }, unit, logo, cy) {
   }
 }
 
-function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
+function drawItem(ctx, { label }, { title, body, height }, row, x, cover) {
   const textX = x + TEXT_OFFSET;
-  const textY = row.y + 18;
-  const coverY = row.y + (row.height - COVER) / 2;
+  const coverY = row.y + PADDING;
+  // 歌名和评语是一个整体：比封面矮时和封面居中对齐，更高时从封面上边开始往下排。
+  const textY = coverY + Math.max(0, (COVER - height) / 2);
   if (cover) {
     ctx.save();
     roundedPath(ctx, x, coverY, COVER, COVER, 12);
@@ -158,18 +149,10 @@ function drawItem(ctx, { label }, { song, title, body }, row, x, cover) {
     label('♫', x + COVER / 2, coverY + COVER / 2, 30, WOOD, { align: 'center' });
   }
   title.forEach((text, i) =>
-    label(text, textX, textY + 16.5 + TITLE_LINE * i, 25, DARK, { font: songFont, max: TEXT_WIDTH }),
+    label(text, textX, textY + TITLE_LINE * (i + 0.5), 25, DARK, { font: songFont, max: TEXT_WIDTH }),
   );
-
-  let firstLine = textY + row.titleHeight + 8 + (row.bodyHeight - (body.length - 1) * LINE) / 2;
-  if (body.length <= 4) {
-    // 短评语按实际字形高度和封面居中对齐。
-    ctx.font = bodyFont(20);
-    const ascent = ctx.measureText(body[0] || '乐').actualBoundingBoxAscent;
-    const descent = ctx.measureText(body.at(-1) || '乐').actualBoundingBoxDescent;
-    firstLine = coverY + COVER / 2 - ((body.length - 1) * LINE) / 2 + (ascent - descent) / 2;
-  }
-  body.forEach((text, i) => label(text, textX, firstLine + i * LINE, 20, SOFT, { max: TEXT_WIDTH }));
+  const bodyY = textY + TITLE_LINE * title.length + TITLE_GAP;
+  body.forEach((text, i) => label(text, textX, bodyY + LINE * (i + 0.5), 20, SOFT, { max: TEXT_WIDTH }));
 }
 
 export async function drawReviewPage(rows, author) {

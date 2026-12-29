@@ -97,7 +97,7 @@ dialog input[type='checkbox'] {
 }
 
 .review-dialog textarea {
-  height: 152px;
+  height: clamp(152px, 26dvh, 280px);
   line-height: 1.6;
   resize: none;
 }
@@ -253,6 +253,38 @@ dialog input[role='switch']:checked::before {
   .touch-only {
     display: none;
   }
+}
+
+/* 乐评表里要放哪些组合 */
+.unit-filter summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 8px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.unit-filter summary::-webkit-details-marker {
+  display: none;
+}
+
+.unit-filter summary .muted {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unit-filter svg {
+  width: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.unit-filter[open] svg {
+  transform: rotate(180deg);
 }
 
 /* 版权声明 */

@@ -18,9 +18,10 @@ export function watchName(input, onInput) {
   input.addEventListener('compositionend', update);
 }
 
-export function openNameDialog(onSaved) {
+export function openNameDialog(onSaved, { onClose } = {}) {
   const dialog = openDialog({
     title: '昵称',
+    onClose,
     content: `
       <form>
         ${nameInput('aria-labelledby="dialogTitle" autofocus')}
@@ -36,4 +37,9 @@ export function openNameDialog(onSaved) {
     closeDialog();
     onSaved();
   };
+}
+
+// 第一次打开网站时问一次。跳过也会记下来，以后不再问。
+export function welcome(onSaved) {
+  openNameDialog(onSaved, { onClose: () => setPerson(getPerson()) });
 }
