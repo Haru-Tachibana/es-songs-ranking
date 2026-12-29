@@ -97,7 +97,7 @@ dialog input[type='checkbox'] {
 }
 
 .review-dialog textarea {
-  height: clamp(152px, 26dvh, 280px);
+  height: clamp(96px, 26dvh, 280px);
   line-height: 1.6;
   resize: none;
 }
