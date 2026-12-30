@@ -1,33 +1,28 @@
 import { getSong, groups, others, pickLimit, withSubunits } from '../catalog.js';
 import { bodyFont, loadFonts, titleFont } from '../fonts.js';
 import { getPerson, getPicks } from '../store.js';
-import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor } from './canvas.js';
+import { color, createCanvas, fillRounded, loadImages, roundedPath, toJpeg, unitTextColor, wrap } from './canvas.js';
 
 export const RANKING_TITLE = '个人向es歌曲喜好表';
 const WIDTH = 1320;
 const COLUMNS = 3;
 const ROW = 104;
-const COVER = 53;
+const COVER = 78;
+const COVER_TOP = 8;
+const TEXT_OFFSET = COVER + 14;
+const TEXT_WIDTH = 220;
 
-function fillEllipsis(ctx, text, x, y, max) {
-  let fitted = text;
-  while (ctx.measureText(fitted).width > max && fitted.length > 1) fitted = Array.from(fitted).slice(0, -1).join('');
-  if (fitted !== text) fitted = Array.from(fitted).slice(0, -1).join('') + '…';
-  ctx.fillText(fitted, x, y);
-}
-
-function fillTitle(ctx, title, x, y, max) {
-  ctx.font = bodyFont(22, 500);
-  const lines = [''];
-  for (const char of title) {
-    const line = lines.at(-1);
-    if (line && ctx.measureText(line + char).width > max) lines.push(char);
-    else lines[lines.length - 1] = line + char;
-  }
-  // 只超出一点时仍写成一行，免得最后一个标点单独换行。
-  if (lines.length === 1 || ctx.measureText(title).width <= max + 8) return ctx.fillText(title, x, y + 13);
-  ctx.fillText(lines[0], x, y);
-  fillEllipsis(ctx, lines.slice(1).join(''), x, y + 27, max);
+// 稍微缩小就能放进一行的不换行，否则分成两行。
+function fitTitle(ctx, title) {
+  const fit = (sizes, count) => {
+    for (const size of sizes) {
+      ctx.font = bodyFont(size, 500);
+      const lines = wrap(ctx, title, TEXT_WIDTH);
+      if (lines.length <= count) return lines;
+    }
+    return null;
+  };
+  return fit([25, 24, 23, 22], 1) ?? fit([22, 20, 18, 16], 2) ?? wrap(ctx, title, TEXT_WIDTH).slice(0, 2);
 }
 
 function drawUnitName(ctx, unit, logo, cy) {
@@ -49,33 +44,42 @@ function drawUnitName(ctx, unit, logo, cy) {
 }
 
 function drawEmptySlot(ctx, x, y) {
-  fillRounded(ctx, x, y + 30, COVER, COVER, 7, color('gold-3'));
+  fillRounded(ctx, x, y, COVER, COVER, 8, color('gold-3'));
   ctx.save();
   ctx.strokeStyle = color('gold-7');
   ctx.lineWidth = 1;
   ctx.setLineDash([4, 4]);
-  roundedPath(ctx, x, y + 30, COVER, COVER, 7);
+  roundedPath(ctx, x, y, COVER, COVER, 8);
   ctx.stroke();
   ctx.restore();
-  ctx.fillStyle = color('gold-8');
-  ctx.font = bodyFont(20);
-  ctx.fillText('—', x + 65, y + 59);
+}
+
+function drawCover(ctx, cover, x, y) {
+  if (!cover) {
+    fillRounded(ctx, x, y, COVER, COVER, 8, color('gold-4'));
+    ctx.fillStyle = color('gold-9');
+    ctx.font = bodyFont(30);
+    ctx.fillText('♫', x + 24, y + 50);
+    return;
+  }
+  ctx.save();
+  roundedPath(ctx, x, y, COVER, COVER, 8);
+  ctx.clip();
+  ctx.drawImage(cover, x, y, COVER, COVER);
+  ctx.restore();
 }
 
 function drawSlot(ctx, index, song, cover, x, y) {
+  const textX = x + TEXT_OFFSET;
+  if (song) drawCover(ctx, cover, x, y + COVER_TOP);
+  else drawEmptySlot(ctx, x, y + COVER_TOP);
   ctx.fillStyle = color('gold-11');
-  ctx.font = bodyFont(15, 600);
-  ctx.fillText(`TOP ${index + 1}`, x, y + 24);
-  if (!song) return drawEmptySlot(ctx, x, y);
-  if (cover) ctx.drawImage(cover, x, y + 30, COVER, COVER);
-  else {
-    fillRounded(ctx, x, y + 30, COVER, COVER, 7, color('gold-4'));
-    ctx.fillStyle = color('gold-9');
-    ctx.font = bodyFont(23);
-    ctx.fillText('♫', x + 15, y + 64);
-  }
-  ctx.fillStyle = color('sand-12');
-  fillTitle(ctx, song.name, x + 65, y + 49, 243);
+  ctx.font = bodyFont(17, 600);
+  ctx.fillText(`TOP ${index + 1}`, textX, y + 23);
+  ctx.fillStyle = song ? color('sand-12') : color('gold-8');
+  const lines = fitTitle(ctx, song ? song.name : '—');
+  const top = lines.length === 1 ? 62 : 52;
+  lines.forEach((line, i) => ctx.fillText(line, textX, y + top + 27 * i));
 }
 
 // showEmpty 为 true 时，没选歌的组合和空名次也画出来。没有内容时返回 null。
@@ -90,7 +94,7 @@ export async function drawRanking(showEmpty) {
   const units = sections.flatMap(section => section.units);
   const songs = units.flatMap(getPicks).map(getSong);
   const titleText = [RANKING_TITLE, '事务所', ...sections.map(section => section.group.name), ...units.map(unit => unit.name)];
-  const bodyText = [`填表人：${getPerson()}TOP 0123456789—…♫`, ...songs.map(song => song.name)];
+  const bodyText = [`填表人：${getPerson()}TOP 0123456789—♫`, ...songs.map(song => song.name)];
   const [{ images, missing }] = await Promise.all([
     loadImages([...songs.map(song => song.cover), ...units.map(unit => unit.logo)]),
     loadFonts(titleText.join(''), bodyText.join('')),

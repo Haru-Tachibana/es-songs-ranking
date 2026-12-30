@@ -5,7 +5,7 @@ import { escapeHtml } from '../dom.js';
 import { commitReviewOrder, getReview, setReview } from '../store.js';
 import { splitText } from '../text.js';
 
-const LIMIT = 100;
+const LIMIT = 300;
 
 // 超出字数时，从刚输入或粘贴的部分裁掉，不动原来写好的内容。
 function trimToLimit(text, before) {

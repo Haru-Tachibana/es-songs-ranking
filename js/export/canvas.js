@@ -1,3 +1,5 @@
+import { splitText } from '../text.js';
+
 const TIMEOUT = 20000;
 const ATTEMPTS = 3;
 
@@ -88,4 +90,37 @@ export async function toJpeg(canvas, quality) {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
   if (!blob) throw new Error('图片生成失败');
   return blob;
+}
+
+const notAtStart = /^[，。！？、；：）》」】”’…⋯,.!?;:)♥♡♪ーぁぃぅぇぉっゃゅょァィゥェォッャュョ]/u;
+const notAtEnd = /^[（《「【“‘(]/u;
+const inWord = /^[\p{Script=Latin}\p{N}'’-]$/u;
+
+// 从 end 往前找一个合适的换行位置：标点不放行首，前引号不放行尾，英文单词不拆开。找不到就在 end 换行。
+function breakPoint(chars, start, end) {
+  for (let i = end; i > start; i--) {
+    if (notAtStart.test(chars[i]) || notAtEnd.test(chars[i - 1])) continue;
+    if (inWord.test(chars[i]) && inWord.test(chars[i - 1])) continue;
+    return i;
+  }
+  return end;
+}
+
+// 用 ctx 当前的字体，把文字拆成不超过 width 的几行。
+export function wrap(ctx, text, width) {
+  const lines = [];
+  for (const paragraph of text.split(/\r\n?|\n/)) {
+    const chars = splitText(paragraph);
+    if (!chars.length) lines.push('');
+    for (let start = 0; start < chars.length; ) {
+      let end = start + 1;
+      while (end < chars.length && ctx.measureText(chars.slice(start, end + 1).join('')).width <= width) end++;
+      // 行尾的空格不算进宽度，也不带到下一行。
+      if (end < chars.length && chars[end] !== ' ') end = breakPoint(chars, start, end);
+      lines.push(chars.slice(start, end).join('').trimEnd());
+      start = end;
+      while (chars[start] === ' ') start++;
+    }
+  }
+  return lines;
 }
